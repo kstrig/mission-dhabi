@@ -512,6 +512,27 @@ input::placeholder,textarea::placeholder{color:#7E8DA3}
 @keyframes revSlide{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.rev-track{animation:none;flex-wrap:wrap;width:auto}}
 
+
+/* ===== BOOK/NOTEBOOK matched family polish (Boss 2026-12-05): book rack ONLY on categories;
+   form-filling places = notebook pages in same gold+emerald family ===== */
+.auth-box,#view-freebook .panel,#view-checkout .panel,#view-cert .panel{
+  position:relative;border-top:3px solid var(--gold);border-color:rgba(232,163,61,.3);
+  box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.04)}
+.auth-box::before,#view-freebook .panel::before,#view-checkout .panel::before,#view-cert .panel::before{
+  content:"";position:absolute;left:9px;top:14px;bottom:14px;width:12px;pointer-events:none;
+  background:radial-gradient(circle at 6px 6px,rgba(10,16,31,.95) 4px,rgba(232,163,61,.55) 4.5px,transparent 5.5px);
+  background-size:12px 34px;background-repeat:repeat-y}
+.auth-box h2,#view-freebook .panel h3,#view-checkout .panel h3,#view-cert .panel h3{
+  border-left:5px solid var(--gold);padding-left:12px;text-align:left}
+.auth-box .fld label,#view-freebook .fld label,#view-checkout .fld label,#view-cert .fld label{color:#FFC978}
+.auth-box input,.auth-box select,.auth-box textarea,
+#view-freebook input,#view-freebook select,#view-freebook textarea,
+#view-checkout input,#view-checkout select,#view-checkout textarea,
+#view-cert input{caret-color:#FFC978;color:var(--ink)}
+#view-checkout .plan-card,#view-checkout .addon-row,#view-freebook .free-chk{
+  background:rgba(255,255,255,.05);border-color:rgba(232,163,61,.28)}
+.cat-tile{border-top:3px solid var(--gold)}
+
 </style>
 </head>
 <body>
@@ -637,7 +658,7 @@ input::placeholder,textarea::placeholder{color:#7E8DA3}
 <section class="sec" style="padding-top:10px">
   <div class="wrap"><div class="cta3">
     <div class="cta-card" id="ctaYtCard"><span class="ic"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></span><h3>YouTube চ্যানেল</h3><p>ফ্রি ভিডিও ক্লাস ও সাজেশন</p><a class="btn btn-outline btn-sm" id="ctaYt" href="#" target="_blank" rel="noopener">চ্যানেলে যান</a></div>
-    <div class="cta-card"><span class="ic"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><h3>Facebook পেজ</h3><p>লাইভ ক্লাসের নোটিশ ও আপডেট</p><a class="btn btn-outline btn-sm" id="ctaFb" href="#" target="_blank" rel="noopener">পেজে যান</a></div>
+    <div class="cta-card"><span class="ic"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span><h3>Facebook পেজ</h3><p>লাইভ ক্লাসের নোটিশ ও আপডেট</p><a class="btn btn-outline btn-sm" id="ctaFb" href="#" target="_blank" rel="noopener">পেজে যান</a></div>
     <div class="cta-card"><span class="ic"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>যোগাযোগ করুন</h3><p id="ctaSupport">সাপোর্ট টাইম: সকাল ১০টা – রাত ১০টা</p><a class="btn btn-green btn-sm" id="ctaWa" href="#" target="_blank" rel="noopener">WhatsApp করুন</a></div>
   </div></div>
 </section>
@@ -849,7 +870,7 @@ input::placeholder,textarea::placeholder{color:#7E8DA3}
       <div><h4>যোগাযোগ</h4>
         <a id="fWa" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp</a>
         <a id="fCall" href="#"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> কল করুন</a>
-        <a id="fFb" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Facebook পেজ</a>
+        <a id="fFb" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg> Facebook পেজ</a>
         <a id="fYt" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg> YouTube চ্যানেল</a>
         <span id="fAddr" style="display:block;padding:4px 0"></span>
       </div>
