@@ -629,6 +629,46 @@ input::placeholder,textarea::placeholder{color:#7E8DA3}
       repeating-linear-gradient(180deg,rgba(16,26,46,.96) 0 31px,rgba(140,175,255,.1) 31px 32px)}
 }
 
+
+/* ===== Lantern student dashboard nav (Code Boss reel style) ===== */
+.dash{display:grid;grid-template-columns:282px 1fr;gap:22px;align-items:start}
+.lantern-nav{position:relative;background:#0B1220;border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:16px 14px 16px 46px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.lantern-nav:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ln-rail{position:absolute;left:21px;top:16px;bottom:16px;width:2px;border-radius:2px;background:linear-gradient(180deg,rgba(255,201,120,.12),rgba(255,201,120,.45),rgba(255,201,120,.12))}
+.ln-tick{position:absolute;left:17px;width:10px;height:2px;border-radius:2px;background:rgba(255,201,120,.55)}
+.ln-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0}
+.ln-link{display:flex;align-items:center;gap:12px;height:54px;padding:0 12px;border-radius:12px;color:#FFF6E8;font-weight:600;font-size:1rem;width:100%;background:none;border:none;text-align:left;cursor:pointer;opacity:var(--b,.55);position:relative;transition:background .25s}
+.ln-link:hover{background:rgba(255,255,255,.05)}
+.ln-link .svgic{width:20px;height:20px;stroke-width:1.8;flex:none}
+.ln-link[aria-current="page"]{text-shadow:0 0 14px rgba(255,179,92,.9)}
+.ln-dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#FF9A3C;box-shadow:0 0 10px #FF9A3C,0 0 4px #FFB35C;opacity:0;transition:opacity .3s;flex:none}
+.ln-link[aria-current="page"] .ln-dot{opacity:1}
+.lantern{position:absolute;left:7px;top:0;width:30px;height:46px;z-index:3;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 0 12px rgba(255,154,60,.55))}
+.lantern.sway{animation:lnSway .7s ease}
+@keyframes lnSway{0%{rotate:0deg}25%{rotate:7deg}55%{rotate:-5deg}80%{rotate:2deg}100%{rotate:0deg}}
+.ln-glow{position:absolute;left:-42px;top:-34px;width:114px;height:114px;border-radius:50%;background:radial-gradient(circle,rgba(255,154,60,.32),rgba(255,154,60,.08) 45%,transparent 68%)}
+.ln-flame{transform-origin:15px 27px;animation:lnFlick 1.6s ease-in-out infinite}
+@keyframes lnFlick{0%,100%{transform:scale(1,1);opacity:1}30%{transform:scale(.92,1.08);opacity:.92}55%{transform:scale(1.05,.95);opacity:1}75%{transform:scale(.96,1.04);opacity:.95}}
+.dash-panel{display:none}
+.dash-panel.on{display:block;animation:lnPanelIn .45s ease both}
+@keyframes lnPanelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dash-quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.module.open{box-shadow:0 0 0 1px rgba(255,154,60,.35),0 0 18px rgba(255,154,60,.12)}
+@media(max-width:860px){
+  .dash{grid-template-columns:1fr}
+  .lantern-nav{padding:44px 10px 12px}
+  .ln-rail{left:14px;right:14px;top:21px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,rgba(255,201,120,.12),rgba(255,201,120,.45),rgba(255,201,120,.12))}
+  .ln-tick{top:17px;left:auto;width:2px;height:10px}
+  .ln-list{flex-direction:row;gap:4px}
+  .ln-link{flex-direction:column;gap:4px;height:auto;padding:9px 4px;font-size:.8rem;text-align:center;justify-content:flex-start}
+  .ln-dot{margin:2px auto 0}
+  .lantern{left:0;top:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lantern.sway{animation:none}
+  .ln-flame{animation:none}
+  .dash-panel.on{animation:none}
+}
 </style>
 </head>
 <body>
@@ -924,12 +964,74 @@ input::placeholder,textarea::placeholder{color:#7E8DA3}
 </section>
 </main>
 
-<!-- MY COURSES -->
+<!-- MY COURSES / STUDENT DASHBOARD -->
 <main class="view" id="view-mycourses">
 <section class="sec" style="min-height:70vh">
   <div class="wrap">
-    <div class="sec-head"><span class="kicker">আমার কোর্স</span><h2>আমার কেনা কোর্স</h2><p>ভর্তি নিশ্চিত হলে কোর্সের সব লেকচার এখান থেকে খুলবে</p></div>
-    <div class="course-grid" id="myCourseGrid"></div>
+    <div class="sec-head"><span class="kicker">ছাত্র ড্যাশবোর্ড</span><h2>আমার ড্যাশবোর্ড</h2><p>বাম পাশের মেনু থেকে বেছে নিন — লণ্ঠনটি আপনার বেছে নেওয়া জায়গায় জ্বলে উঠবে</p></div>
+    <div class="dash">
+      <nav class="lantern-nav" id="lanternNav" aria-label="ছাত্র মেনু" tabindex="0">
+        <div class="ln-rail" aria-hidden="true"></div>
+        <div class="lantern" id="lnLantern" aria-hidden="true"><div class="ln-glow"></div><svg viewBox="0 0 30 46" width="30" height="46" aria-hidden="true">
+<line x1="15" y1="0" x2="15" y2="6" stroke="#8A6A3B" stroke-width="1.6"/>
+<circle cx="15" cy="8" r="2.4" fill="none" stroke="#3A4453" stroke-width="1.6"/>
+<path d="M9 14 L21 14 L18.5 10 L11.5 10 Z" fill="#2B333F"/>
+<rect x="8" y="14" width="14" height="2.4" rx="1" fill="#3A4453"/>
+<rect x="9.5" y="16.4" width="11" height="15" rx="2" fill="rgba(255,214,150,.28)" stroke="#4A5568" stroke-width="1"/>
+<line x1="15" y1="16.4" x2="15" y2="31.4" stroke="#4A5568" stroke-width=".8"/>
+<g class="ln-flame"><path d="M15 20.5 C17.2 23.4 17.6 25.6 15 28.6 C12.4 25.6 12.8 23.4 15 20.5 Z" fill="#FF9A3C"/><path d="M15 23.6 C16.1 25.2 16.2 26.4 15 27.9 C13.8 26.4 13.9 25.2 15 23.6 Z" fill="#FFD9A0"/></g>
+<rect x="8" y="31.4" width="14" height="2.4" rx="1" fill="#3A4453"/>
+<path d="M10 33.8 L20 33.8 L18 38 L12 38 Z" fill="#2B333F"/>
+<rect x="12.5" y="38" width="5" height="3" rx="1.4" fill="#3A4453"/>
+</svg></div>
+        <ul class="ln-list" id="lnList">
+          <li><button class="ln-link" data-panel="home" onclick="lanternGo('home')"><span><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>হোম<span class="ln-dot"></span></button></li>
+          <li><button class="ln-link" data-panel="courses" onclick="lanternGo('courses')"><span><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>আমার কোর্স<span class="ln-dot"></span></button></li>
+          <li><button class="ln-link" data-panel="live" onclick="lanternGo('live')"><span><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>লাইভ ক্লাস<span class="ln-dot"></span></button></li>
+          <li><button class="ln-link" data-panel="exam" onclick="lanternGo('exam')"><span><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg></span>মক টেস্ট<span class="ln-dot"></span></button></li>
+          <li><button class="ln-link" data-panel="cert" onclick="lanternGo('cert')"><span><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span>সার্টিফিকেট<span class="ln-dot"></span></button></li>
+          <li><button class="ln-link" data-panel="profile" onclick="lanternGo('profile')"><span><svg class="svgic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>প্রোফাইল<span class="ln-dot"></span></button></li>
+        </ul>
+      </nav>
+      <div class="dash-main">
+        <div class="dash-panel" id="dash-home">
+          <div class="panel">
+            <h3 id="dashGreet">স্বাগতম</h3>
+            <p style="color:var(--muted)" id="dashSub">আপনার শেখার যাত্রা এখান থেকে শুরু করুন।</p>
+            <p style="margin-top:12px"><b id="dashToday"></b></p>
+            <div class="dash-quick">
+              <button class="btn btn-red btn-sm" onclick="lanternGo('courses')">আমার কোর্স দেখুন</button>
+              <button class="btn btn-outline btn-sm" onclick="lanternGo('live')">লাইভ ক্লাসের রুটিন</button>
+              <button class="btn btn-outline btn-sm" onclick="go('freebook')">ফ্রি ক্লাস বুক করুন</button>
+              <button class="btn btn-outline btn-sm" onclick="go('courses')">সকল কোর্স</button>
+            </div>
+          </div>
+        </div>
+        <div class="dash-panel on" id="dash-courses">
+          <div class="course-grid" id="myCourseGrid"></div>
+        </div>
+        <div class="dash-panel" id="dash-live">
+          <div class="panel"><h3 id="liveTitleDash">আজকের ফ্রি লাইভ ক্লাস</h3>
+            <div style="overflow-x:auto;margin-top:10px"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th><th></th></tr></thead><tbody id="routineBodyDash"></tbody></table></div>
+            <a class="btn btn-red btn-sm" style="margin-top:14px" id="liveJoinDash" href="#" target="_blank" rel="noopener">লাইভ ক্লাসে জয়েন করুন</a>
+          </div>
+        </div>
+        <div class="dash-panel" id="dash-exam">
+          <div class="exam-grid" id="examGridDash" style="margin-bottom:22px"></div>
+          <div class="panel"><h3>MCQ প্র্যাকটিস</h3><p style="color:var(--muted)">সঠিক উত্তরে ক্লিক করুন — সাথে সাথে ফলাফল দেখাবে।</p><button class="btn btn-red btn-sm" style="margin-top:12px" onclick="go('exam')">MCQ প্র্যাকটিস শুরু করুন</button></div>
+        </div>
+        <div class="dash-panel" id="dash-cert">
+          <div class="panel">
+            <div class="fld"><label>অর্ডার নম্বর / মোবাইল নম্বর</label><input id="certInputDash" placeholder="যেমন: MD12345678 বা 01XXXXXXXXX"></div>
+            <button class="btn btn-red btn-block" onclick="dashVerifyCert()">যাচাই করুন</button>
+            <div id="certResultDash" style="margin-top:16px"></div>
+          </div>
+        </div>
+        <div class="dash-panel" id="dash-profile">
+          <div class="panel" id="dashProfile"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
@@ -1462,7 +1564,7 @@ function go(view,anchor){
   const el=$("#view-"+view); if(el) el.classList.add("on");
   closeMenu(); closeDD();
   if(view==="courses") renderCourseList();
-  if(view==="mycourses") renderMyCourses();
+  if(view==="mycourses"){ renderMyCourses(); renderDash(); lanternInit(); }
   if(view==="downloads") renderNotes();
   if(view==="exam"){ renderExams(); renderQuiz(); }
   if(view==="freebook") renderFreeBook();
@@ -1800,6 +1902,113 @@ function renderMyCourses(){
   const list=DB.courses.filter(c=>ids.has(c.id));
   grid.innerHTML=list.length?list.map(courseCard).join(""):`<div class="empty-note" style="grid-column:1/-1">এখনো কোনো কোর্স কেনা হয়নি — <a href="#" onclick="go('courses');return false" style="color:var(--red);font-weight:700">কোর্স দেখুন</a></div>`;
 }
+
+/* ===== Lantern dashboard nav ===== */
+const LN_PANELS=["home","courses","live","exam","cert","profile"];
+let lnActive=1, lnFlame=0, lnAnim=null;
+function lnHoriz(){ return window.matchMedia("(max-width:860px)").matches; }
+function lnReduced(){ return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function lnLinks(){ return [...document.querySelectorAll("#lnList .ln-link")]; }
+function lnCenter(el){ return lnHoriz() ? (el.offsetLeft+el.offsetWidth/2) : (el.offsetTop+el.offsetHeight/2); }
+function lnPlace(pos){
+  const L=$("#lnLantern"); if(!L) return;
+  L.style.transform = lnHoriz() ? ("translateX("+(pos-15)+"px)") : ("translateY("+(pos-23)+"px)");
+}
+function lnLight(flamePos){
+  const links=lnLinks(); if(!links.length) return;
+  const centers=links.map(lnCenter);
+  const rowH = links.length>1 ? Math.abs(centers[1]-centers[0]) : 54;
+  const span = rowH*2.2;
+  links.forEach((link,i)=>{
+    const d=Math.abs(centers[i]-flamePos)/span;
+    let b=Math.max(0,Math.min(1,1-Math.pow(d,1.5)));
+    b=0.55+0.45*b; b=Math.round(b*40)/40;
+    link.style.setProperty("--b",b);
+  });
+}
+function lnTicks(){
+  const nav=$("#lanternNav"); if(!nav) return;
+  nav.querySelectorAll(".ln-tick").forEach(t=>t.remove());
+  lnLinks().forEach(el=>{
+    const t=document.createElement("div"); t.className="ln-tick"; t.setAttribute("aria-hidden","true");
+    if(lnHoriz()) t.style.left=(lnCenter(el)-1)+"px"; else t.style.top=(lnCenter(el)-1)+"px";
+    nav.appendChild(t);
+  });
+}
+function lnSetActive(idx,animate){
+  const links=lnLinks(); if(!links.length) return;
+  idx=Math.max(0,Math.min(links.length-1,idx)); lnActive=idx;
+  links.forEach((l,i)=>{ if(i===idx) l.setAttribute("aria-current","page"); else l.removeAttribute("aria-current"); });
+  const target=lnCenter(links[idx]);
+  const L=$("#lnLantern");
+  if(lnAnim) cancelAnimationFrame(lnAnim);
+  if(!animate || lnReduced() || !lnFlame){ lnFlame=target; lnPlace(lnFlame); lnLight(lnFlame); return; }
+  const from=lnFlame, start=performance.now(), dur=700;
+  if(L){ L.classList.remove("sway"); void L.offsetWidth; L.classList.add("sway"); }
+  const step=(now)=>{
+    const t=Math.min(1,(now-start)/dur), e=1-Math.pow(1-t,3);
+    lnFlame=from+(target-from)*e; lnPlace(lnFlame); lnLight(lnFlame);
+    if(t<1) lnAnim=requestAnimationFrame(step);
+  };
+  lnAnim=requestAnimationFrame(step);
+}
+window.lanternGo=function(panel){
+  const idx=LN_PANELS.indexOf(panel); if(idx<0) return;
+  $$(".dash-panel").forEach(p=>p.classList.toggle("on",p.id==="dash-"+panel));
+  lnSetActive(idx,true);
+};
+function lanternInit(){
+  if(!$("#lanternNav")) return;
+  lnTicks();
+  const on=document.querySelector(".dash-panel.on");
+  const panel=on?on.id.replace("dash-",""):"courses";
+  const idx=Math.max(0,LN_PANELS.indexOf(panel));
+  requestAnimationFrame(()=>lnSetActive(idx,false));
+}
+window.addEventListener("resize",()=>{ if(currentView==="mycourses"){ lnTicks(); lnSetActive(lnActive,false); } });
+document.addEventListener("keydown",function(e){
+  if(currentView!=="mycourses") return;
+  const nav=$("#lanternNav"); if(!nav) return;
+  const inNav = nav.contains(document.activeElement) || document.activeElement===nav;
+  if(!inNav) return;
+  const horiz=lnHoriz();
+  let d=0;
+  if(horiz){ if(e.key==="ArrowRight") d=1; else if(e.key==="ArrowLeft") d=-1; }
+  else { if(e.key==="ArrowDown") d=1; else if(e.key==="ArrowUp") d=-1; }
+  if(d){ e.preventDefault(); const n=Math.max(0,Math.min(LN_PANELS.length-1,lnActive+d)); lanternGo(LN_PANELS[n]); const l=lnLinks()[n]; if(l) l.focus(); }
+});
+function renderDash(){
+  const sess=getSession();
+  const g=$("#dashGreet"), sub=$("#dashSub"), td=$("#dashToday");
+  const today=DAYS[new Date().getDay()];
+  const t=(DB.schedule||[]).find(r=>r.day===today);
+  if(td) td.textContent = t?("আজকের ক্লাস: "+t.cls+" — "+t.topic+" ("+t.time+")"):"আজ কোনো লাইভ ক্লাস নেই — রুটিন দেখে নিন।";
+  if(sess){
+    const mine=getPurchases().filter(p=>p.mobile===sess.mobile);
+    const ids=new Set(); mine.forEach(p=>{ ids.add(p.courseId); (p.bundleIds||[]).forEach(id=>ids.add(id)); });
+    if(g) g.textContent="স্বাগতম, "+sess.name;
+    if(sub) sub.textContent="আপনার কেনা কোর্স: "+ids.size+"টি · মোবাইল: "+sess.mobile;
+    const prof=$("#dashProfile");
+    if(prof) prof.innerHTML=`<h3>${ic('user')} ${esc(sess.name)}</h3><p style="color:var(--muted)">মোবাইল: ${esc(sess.mobile)}</p><p style="margin-top:8px">কেনা কোর্স: <b>${ids.size}টি</b></p><button class="btn btn-outline btn-sm" style="margin-top:14px" onclick="logout()">লগআউট</button>`;
+  } else {
+    if(g) g.textContent="স্বাগতম";
+    if(sub) sub.innerHTML='আপনার কোর্স ও প্রোফাইল দেখতে <a href="#" onclick="go(\'login\');return false" style="color:var(--red);font-weight:700">লগইন করুন</a>';
+    const prof=$("#dashProfile");
+    if(prof) prof.innerHTML=`<h3>${ic('user')} প্রোফাইল</h3><p style="color:var(--muted)">প্রোফাইল দেখতে লগইন করুন।</p><button class="btn btn-red btn-sm" style="margin-top:12px" onclick="go('login')">লগইন করুন</button>`;
+  }
+  if($("#routineBodyDash")) renderRoutineInto("routineBodyDash","liveTitleDash");
+  const jb=$("#liveJoinDash"); if(jb) jb.href=DB.settings.liveJoin||DB.settings.facebook||"#";
+  const eg=$("#examGridDash");
+  if(eg){ const list=DB.exams||[]; eg.innerHTML=list.length?list.map(e=>`<div class="exam-card"><span class="badge badge-red">মডেল টেস্ট</span><h3 style="margin:10px 0 6px">${esc(e.title)}</h3><p style="font-weight:700;color:var(--green)">${ic('calendar')} ${esc(e.when||"")}</p><p style="color:var(--muted);margin-top:6px">${esc(e.desc||"")}</p></div>`).join(""):'<div class="empty-note" style="grid-column:1/-1">পরীক্ষার সময়সূচি শীঘ্রই যোগ হবে</div>'; }
+}
+window.dashVerifyCert=function(){
+  const v=$("#certInputDash").value.trim(); const box=$("#certResultDash");
+  if(!v){ box.innerHTML='<div class="demo-note">অর্ডার নম্বর বা মোবাইল নম্বর লিখুন।</div>'; return; }
+  const buys=getPurchases();
+  const found=buys.find(b=>b.orderId===v||String(b.mobile)===v.replace(/\D/g,"").slice(-11)||String(b.mobile).endsWith(v.replace(/\D/g,"")));
+  if(found){ box.innerHTML=`<div class="panel" style="background:#E5F4EE;border-color:var(--green)"><h3>${ic('check-circle')} সার্টিফিকেট যাচাই সফল</h3><p>শিক্ষার্থী: <b>${esc(found.name)}</b><br>কোর্স: <b>${esc(found.courseName)}</b><br>অর্ডার নম্বর: <b>${esc(found.orderId)}</b></p><p style="color:var(--muted);font-size:.88rem">সার্টিফিকেট সংক্রান্ত যেকোনো প্রয়োজনে WhatsApp-এ যোগাযোগ করুন।</p></div>`; }
+  else { box.innerHTML='<div class="demo-note">এই নম্বরে কোনো রেকর্ড পাওয়া যায়নি। ভর্তির অর্ডার নম্বরটি আবার দেখে লিখুন, অথবা WhatsApp-এ স্যারকে জিজ্ঞেস করুন।</div>'; }
+};
 
 /* ===== Routine / videos / results / reviews / faq ===== */
 const DAYS=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
