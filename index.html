@@ -129,7 +129,7 @@ nav.main a:hover,nav.main .dd>button:hover{background:#FDECEC;color:var(--red)}
 .ccard .meta .stars{color:var(--gold)}
 .ccard ul.feat{list-style:none;margin-bottom:14px}
 .ccard ul.feat li{padding:3px 0 3px 26px;position:relative;font-size:.94rem;color:#33404F}
-.ccard ul.feat li::before{content:"✓";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#E5F4EE;color:var(--green);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ccard ul.feat li::before{content:"<svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#E5F4EE;color:var(--green);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center}
 .offer-line{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .coupon-btn{border:1.5px dashed var(--green);background:#E5F4EE;color:var(--green);padding:4px 12px;border-radius:999px;font-weight:700;font-size:.85rem}
 .price-row{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:13px;border-top:1px dashed var(--line);flex-wrap:wrap}
@@ -416,6 +416,102 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+
+/* ===== ICON + MARQUEE + READABILITY + IDENTITY round (Boss 2026-12-05) =====
+   Palette: deep emerald DU green + gold on deep navy-charcoal. Red only tiny functional. */
+:root{--bg:#0A101F;--bg-alt:#0D1526;--cream:#0D1526;--card:rgba(255,255,255,.055);
+  --red:#0E7A5F;--red-d:#0B6E4F;--red-soft:rgba(14,122,95,.16);
+  --green:#12A37A;--green-d:#0E7A5F;--green-soft:rgba(18,163,122,.16);
+  --gold:#E8A33D;--gold-soft:rgba(232,163,61,.16);--danger:#E5484D;
+  --footer-bg:#070C16;--hero-overlay:linear-gradient(100deg,rgba(4,8,18,.94) 0%,rgba(6,60,44,.62) 48%,rgba(90,58,8,.45) 100%);}
+body{background:
+  radial-gradient(900px 480px at 12% -80px,rgba(14,122,95,.26),transparent 60%),
+  radial-gradient(820px 460px at 88% 120px,rgba(232,163,61,.13),transparent 60%),
+  radial-gradient(700px 500px at 50% 110%,rgba(18,163,122,.12),transparent 60%),
+  #0A101F}
+header{background:rgba(10,16,31,.85);border-bottom:2px solid rgba(232,163,61,.55)}
+.logo .mark,footer .flogo .mark{background:linear-gradient(135deg,#0B6E4F,#12A37A);color:#FFC978}
+.btn-red{background:linear-gradient(135deg,#0B6E4F,#12A37A);box-shadow:0 8px 20px rgba(11,110,79,.4)}
+.btn-red:hover{background:linear-gradient(135deg,#12A37A,#2FBF8F)}
+.btn-green{background:linear-gradient(135deg,#12A37A,#2FBF8F);box-shadow:0 8px 20px rgba(18,163,122,.35)}
+.btn-login-top{background:linear-gradient(135deg,#0B6E4F,#12A37A);box-shadow:0 6px 20px rgba(18,163,122,.45)}
+.btn-login-top:hover{box-shadow:0 10px 26px rgba(18,163,122,.6)}
+.btn-outline{color:#5FE3B3;border-color:rgba(18,163,122,.65)}
+.btn-outline:hover{background:#0B6E4F;color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(232,163,61,.45)}
+nav.main a:hover,nav.main .dd>button:hover{background:rgba(18,163,122,.16);color:#5FE3B3}
+.sec-head .kicker{background:rgba(232,163,61,.16);color:#FFC978}
+.live-now{background:linear-gradient(135deg,#0B6E4F,#0A4A36)}
+.live-now p{color:#CFEFE2}
+.price-card .big,.plan-card .pp,.sticky-buy .sb-price b{color:#FFC978}
+.cat-tile{background:linear-gradient(165deg,rgba(14,122,95,.4),rgba(255,255,255,.04) 62%)}
+.badge-red{background:rgba(229,72,77,.85);color:#fff}
+.steps span.on{background:#0B6E4F;border-color:#0B6E4F;color:#fff}
+.steps span.done{background:rgba(18,163,122,.16);border-color:#12A37A;color:#5FE3B3}
+.hero .hl{background:linear-gradient(90deg,#FFC978,#E8A33D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.faq .arr{color:#FFC978}
+/* composition: own identity (not Rifat-like) */
+.sec-head{text-align:left;margin:0 0 30px;max-width:760px}
+.sec-head h2{border-left:5px solid var(--gold);padding-left:14px}
+.hero-in{border-left:5px solid rgba(232,163,61,.7);padding-left:22px}
+.posters .poster:nth-child(odd){transform:rotate(-2deg)}
+.posters .poster:nth-child(even){transform:rotate(2deg)}
+.posters .poster{transition:transform .3s}
+.posters .poster:hover{transform:rotate(0) translateY(-5px)}
+.ccard{border-top:3px solid var(--gold)}
+/* readability: no white-on-white anywhere */
+.faq{background:rgba(255,255,255,.05);color:var(--ink);border-color:var(--line)}
+.faq>button{color:var(--ink)}
+.faq .ans{color:var(--ink-2)}
+.tabs button{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--line)}
+.tabs button.on{background:#0B6E4F;color:#fff;border-color:#0B6E4F}
+.module{background:rgba(255,255,255,.04);color:var(--ink);border-color:var(--line)}
+.module>button{color:var(--ink)}
+.lec{background:rgba(255,255,255,.05);color:var(--ink);border-color:var(--line)}
+.lec .lk{color:var(--ink-2)}
+.lec.free .lk{color:#5FE3B3}
+.topic{color:#5FE3B3}
+.pin-box{background:#0D1526;color:var(--ink);border:1px solid var(--line)}
+.pin-box label{color:var(--ink-2)}
+.pin-box input,.pin-box select{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--line)}
+.sec-head h2{color:var(--ink)}
+.dl-card h3,.exam-card h3,.rcard b{color:var(--ink)}
+.dl-card p,.exam-card p{color:var(--ink-2)}
+.ccard ul.feat li{color:var(--ink-2)}
+.ccard ul.feat li::before{content:"";background:rgba(18,163,122,.18) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FE3B3' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg>") center/11px no-repeat}
+table.routine th{color:#FFC978}
+table.routine td{color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#7E8DA3}
+.steps span{color:var(--ink-2)}
+.apanel{background:rgba(255,255,255,.045);color:var(--ink);border-color:var(--line)}
+.apanel h3,.apanel h4{color:var(--ink)}
+.aitem{color:var(--ink)}
+.sheet{background:#0D1526;color:var(--ink)}
+.auth-box,#view-freebook .panel,#view-checkout .panel,#view-cert .panel{
+  background:
+    linear-gradient(90deg,transparent 0 34px,rgba(232,163,61,.55) 34px 36px,transparent 36px),
+    repeating-linear-gradient(180deg,rgba(13,21,38,.95) 0 31px,rgba(140,175,255,.18) 31px 32px)}
+/* professional SVG icons */
+.svgic{width:1.05em;height:1.05em;vertical-align:-.18em;flex-shrink:0;display:inline-block}
+.svgic.lg{width:2.2rem;height:2.2rem}
+.svgic.xl{width:3rem;height:3rem}
+.stars{display:inline-flex;gap:2px;vertical-align:middle}
+.stars .svgic{width:15px;height:15px}
+.stars .st-on{color:#FFC978}
+.stars .st-off{color:#5B6B82}
+.wa-fab .svgic{width:28px;height:28px}
+.cta-card .ic .svgic{width:2rem;height:2rem;color:#FFC978}
+.cat-tile .ic .svgic{width:1.9rem;height:1.9rem;color:#FFC978}
+.lec .svgic{color:#5FE3B3}
+.lec.locked .svgic{color:#93A3B8}
+/* reviews marquee (Rifat-style infinite slide) */
+.rev-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rev-track{display:flex;gap:16px;width:max-content;animation:revSlide 42s linear infinite;padding:6px 0}
+.rev-track .review{width:320px;max-width:82vw;flex-shrink:0}
+.rev-marquee:hover .rev-track,.rev-marquee:active .rev-track{animation-play-state:paused}
+@keyframes revSlide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.rev-track{animation:none;flex-wrap:wrap;width:auto}}
+
 </style>
 </head>
 <body>
@@ -424,23 +520,23 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
     <a class="logo" href="#" onclick="go('home');return false"><span class="mark" id="logoMark">M</span><span><span id="brandName">Mission ঢাবি</span><small>ঢাকা বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি</small></span></a>
     <div class="hsearch"><input id="hSearch" placeholder="কোর্স সার্চ করুন" onkeydown="if(event.key==='Enter')doSearch()"><button onclick="doSearch()">খুঁজুন</button></div>
     <nav class="main">
-      <div class="dd" id="ddCat"><button onclick="toggleDD('ddCat')">কোর্সসমূহ ▾</button><div class="dd-menu" id="catMenu"></div></div>
+      <div class="dd" id="ddCat"><button onclick="toggleDD('ddCat')">কোর্সসমূহ <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-menu" id="catMenu"></div></div>
       <a href="#" onclick="go('courses');return false">সকল কোর্স</a>
       <a href="#" onclick="go('routine');return false">রুটিন</a>
-      <div class="dd" id="ddMore"><button onclick="toggleDD('ddMore')">আরও ▾</button><div class="dd-menu">
+      <div class="dd" id="ddMore"><button onclick="toggleDD('ddMore')">আরও <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-menu">
         <a href="#" onclick="go('about');closeDD();return false">আমাদের সম্পর্কে</a>
         <a href="#" onclick="go('about');closeDD();return false">আমাদের শিক্ষক</a>
-        <a href="#" onclick="go('downloads');closeDD();return false">📥 নোট ও লেকচার শিট</a>
-        <a href="#" onclick="go('exam');closeDD();return false">📝 মডেল টেস্ট ও MCQ</a>
-        <a href="#" onclick="go('freebook');closeDD();return false">🎬 ফ্রি ক্লাস বুকিং</a>
-        <a href="#" onclick="go('cert');closeDD();return false">🏅 সার্টিফিকেট যাচাই</a>
+        <a href="#" onclick="go('downloads');closeDD();return false"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> নোট ও লেকচার শিট</a>
+        <a href="#" onclick="go('exam');closeDD();return false"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> মডেল টেস্ট ও MCQ</a>
+        <a href="#" onclick="go('freebook');closeDD();return false"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> ফ্রি ক্লাস বুকিং</a>
+        <a href="#" onclick="go('cert');closeDD();return false"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg> সার্টিফিকেট যাচাই</a>
         <a href="#" onclick="go('home','faqSec');closeDD();return false">সাধারণ জিজ্ঞাসা</a>
         <a href="#contact" onclick="closeDD()">যোগাযোগ</a>
       </div></div>
-      <span class="hphone" id="hPhone">📞 01869677456</span>
+      <span class="hphone" id="hPhone"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 01869677456</span>
     </nav>
     <span id="authArea"></span>
-    <button class="burger" onclick="document.getElementById('mmenu').classList.toggle('open')">☰</button>
+    <button class="burger" onclick="document.getElementById('mmenu').classList.toggle('open')"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
   <div class="mmenu" id="mmenu">
     <a href="#" onclick="go('home');return false">হোম</a>
@@ -468,7 +564,7 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
       <p class="sub" id="heroSub">মানবিক বিভাগের শিক্ষার্থীদের আস্থার জায়গা — বেসিক থেকে উদাহরণ দিয়ে English শেখানো হয়, যাতে দুর্বল ছাত্রও দক্ষ হয়ে ওঠে।</p>
       <div class="hero-btns">
         <button class="btn btn-red" onclick="go('courses')">শেখা শুরু করুন →</button>
-        <a class="btn btn-ghost" id="enrollVideoBtn" href="#" target="_blank" rel="noopener">▶ ভর্তি হওয়ার নিয়ম</a>
+        <a class="btn btn-ghost" id="enrollVideoBtn" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 14 8-14 8z"/></svg> ভর্তি হওয়ার নিয়ম</a>
       </div>
       <p class="hero-note">প্রতি সপ্তাহে <b>ফ্রি লাইভ ক্লাস</b> Facebook পেজে — প্রথমে ফ্রি ক্লাস করে দেখুন, তারপর ব্যাচে ভর্তি হোন।</p>
     </div>
@@ -484,6 +580,17 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
   </div>
 </section>
 
+<section class="sec" id="homeRoutineSec">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">লাইভ ক্লাস</span><h2>সাপ্তাহিক লাইভ ক্লাসের রুটিন</h2><p>ফ্রি ক্লাসে সরাসরি প্রশ্ন করুন, উত্তর পান স্যারের কাছ থেকে</p></div>
+    <div class="live-grid">
+      <div class="panel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ক্লাস রুটিন</h3><div style="overflow-x:auto"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th><th></th></tr></thead><tbody id="routineBodyHome"></tbody></table></div></div>
+      <div class="live-now"><span class="lv"><span class="dot"></span>LIVE</span><h3 id="liveTitleHome">আজকের ফ্রি লাইভ ক্লাস</h3><p id="liveTextHome"></p><a class="btn" style="background:#fff;color:var(--red)" id="liveJoinBtnHome" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 14 8-14 8z"/></svg> লাইভ ক্লাসে জয়েন করুন</a></div>
+    </div>
+    <div id="videoWrapHome"><div class="vid-grid" id="videoGridHome"></div></div>
+  </div>
+</section>
+
 <section class="sec courses-sec">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">জনপ্রিয় কোর্স</span><h2>শিক্ষার্থীদের পছন্দের কোর্সগুলো</h2><p>লাইভ ক্লাস, রেকর্ডেড লেকচার, পরীক্ষা আর নোট — সব এক জায়গায়</p></div>
@@ -492,31 +599,21 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
   </div>
 </section>
 
-<section class="sec" id="homeRoutineSec">
-  <div class="wrap">
-    <div class="sec-head"><span class="kicker">লাইভ ক্লাস</span><h2>সাপ্তাহিক লাইভ ক্লাসের রুটিন</h2><p>ফ্রি ক্লাসে সরাসরি প্রশ্ন করুন, উত্তর পান স্যারের কাছ থেকে</p></div>
-    <div class="live-grid">
-      <div class="panel"><h3>🗓️ ক্লাস রুটিন</h3><div style="overflow-x:auto"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th><th></th></tr></thead><tbody id="routineBodyHome"></tbody></table></div></div>
-      <div class="live-now"><span class="lv"><span class="dot"></span>LIVE</span><h3 id="liveTitleHome">আজকের ফ্রি লাইভ ক্লাস</h3><p id="liveTextHome"></p><a class="btn" style="background:#fff;color:var(--red)" id="liveJoinBtnHome" href="#" target="_blank" rel="noopener">▶ লাইভ ক্লাসে জয়েন করুন</a></div>
-    </div>
-    <div id="videoWrapHome"><div class="vid-grid" id="videoGridHome"></div></div>
-  </div>
-</section>
 
-<section class="sec" style="background:#fff">
+<section class="sec">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">মতামত</span><h2>যারা শিখেছে, তারা যা বলে</h2></div>
     <div class="results-grid" id="resultsGridHome"></div>
-    <div class="rev-grid" id="reviewGridHome"></div>
+    <div class="rev-marquee"><div class="rev-track" id="reviewGridHome"></div></div>
   </div>
 </section>
 
 
-<section class="sec" style="background:#fff">
+<section class="sec">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">প্রিমিয়াম সুবিধা</span><h2>লেকচার শিট, নোট ও মডেল টেস্ট</h2><p>স্যারের ব্যাচের শিক্ষার্থীদের জন্য অধ্যায়ভিত্তিক শিট আর পরীক্ষার প্রস্তুতি</p></div>
     <div class="dl-grid" id="noteGridHome"></div>
-    <div style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-outline" onclick="go('downloads')">সব নোট ও শিট দেখুন →</button><button class="btn btn-red" onclick="go('exam')">📝 মডেল টেস্ট ও MCQ প্র্যাকটিস</button></div>
+    <div style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-outline" onclick="go('downloads')">সব নোট ও শিট দেখুন →</button><button class="btn btn-red" onclick="go('exam')"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> মডেল টেস্ট ও MCQ প্র্যাকটিস</button></div>
   </div>
 </section>
 <section class="sec">
@@ -525,7 +622,7 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
       <span class="badge badge-red">স্যারের গল্প</span>
       <h2 style="margin:10px 0">ঢাকা বিশ্ববিদ্যালয়ের পথে — স্যারের নিজের যাত্রা</h2>
       <p id="sirStoryText"></p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-red" onclick="go('freebook')">🎬 ফ্রি ক্লাস বুক করুন</button><button class="btn btn-outline" onclick="go('about')">স্যার সম্পর্কে জানুন</button><button class="btn btn-green" onclick="go('cert')">🏅 সার্টিফিকেট যাচাই</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-red" onclick="go('freebook')"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> ফ্রি ক্লাস বুক করুন</button><button class="btn btn-outline" onclick="go('about')">স্যার সম্পর্কে জানুন</button><button class="btn btn-green" onclick="go('cert')"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg> সার্টিফিকেট যাচাই</button></div>
     </div>
   </div>
 </section>
@@ -539,9 +636,9 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
 
 <section class="sec" style="padding-top:10px">
   <div class="wrap"><div class="cta3">
-    <div class="cta-card" id="ctaYtCard"><span class="ic">📺</span><h3>YouTube চ্যানেল</h3><p>ফ্রি ভিডিও ক্লাস ও সাজেশন</p><a class="btn btn-outline btn-sm" id="ctaYt" href="#" target="_blank" rel="noopener">চ্যানেলে যান</a></div>
-    <div class="cta-card"><span class="ic">📘</span><h3>Facebook পেজ</h3><p>লাইভ ক্লাসের নোটিশ ও আপডেট</p><a class="btn btn-outline btn-sm" id="ctaFb" href="#" target="_blank" rel="noopener">পেজে যান</a></div>
-    <div class="cta-card"><span class="ic">💬</span><h3>যোগাযোগ করুন</h3><p id="ctaSupport">সাপোর্ট টাইম: সকাল ১০টা – রাত ১০টা</p><a class="btn btn-green btn-sm" id="ctaWa" href="#" target="_blank" rel="noopener">WhatsApp করুন</a></div>
+    <div class="cta-card" id="ctaYtCard"><span class="ic"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></span><h3>YouTube চ্যানেল</h3><p>ফ্রি ভিডিও ক্লাস ও সাজেশন</p><a class="btn btn-outline btn-sm" id="ctaYt" href="#" target="_blank" rel="noopener">চ্যানেলে যান</a></div>
+    <div class="cta-card"><span class="ic"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><h3>Facebook পেজ</h3><p>লাইভ ক্লাসের নোটিশ ও আপডেট</p><a class="btn btn-outline btn-sm" id="ctaFb" href="#" target="_blank" rel="noopener">পেজে যান</a></div>
+    <div class="cta-card"><span class="ic"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>যোগাযোগ করুন</h3><p id="ctaSupport">সাপোর্ট টাইম: সকাল ১০টা – রাত ১০টা</p><a class="btn btn-green btn-sm" id="ctaWa" href="#" target="_blank" rel="noopener">WhatsApp করুন</a></div>
   </div></div>
 </section>
 </main>
@@ -576,10 +673,10 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
   <div class="wrap">
     <div class="sec-head"><span class="kicker">রুটিন</span><h2>লাইভ ক্লাসের রুটিন</h2><p>কোন দিন, কয়টায়, কোন বিষয়ের ক্লাস — সব এখানে</p></div>
     <div class="live-grid">
-      <div class="panel"><h3>🗓️ সাপ্তাহিক রুটিন</h3><div style="overflow-x:auto"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th><th></th></tr></thead><tbody id="routineBody"></tbody></table></div></div>
-      <div class="live-now"><span class="lv"><span class="dot"></span>LIVE</span><h3 id="liveTitle">আজকের ফ্রি লাইভ ক্লাস</h3><p id="liveText"></p><a class="btn" style="background:#fff;color:var(--red)" id="liveJoinBtn" href="#" target="_blank" rel="noopener">▶ লাইভ ক্লাসে জয়েন করুন</a></div>
+      <div class="panel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> সাপ্তাহিক রুটিন</h3><div style="overflow-x:auto"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th><th></th></tr></thead><tbody id="routineBody"></tbody></table></div></div>
+      <div class="live-now"><span class="lv"><span class="dot"></span>LIVE</span><h3 id="liveTitle">আজকের ফ্রি লাইভ ক্লাস</h3><p id="liveText"></p><a class="btn" style="background:#fff;color:var(--red)" id="liveJoinBtn" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 14 8-14 8z"/></svg> লাইভ ক্লাসে জয়েন করুন</a></div>
     </div>
-    <div id="videoWrap"><h3 style="margin-top:36px;font-size:1.3rem">🎬 আগের ফ্রি ক্লাসের ভিডিও</h3><div class="vid-grid" id="videoGrid"></div></div>
+    <div id="videoWrap"><h3 style="margin-top:36px;font-size:1.3rem"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> আগের ফ্রি ক্লাসের ভিডিও</h3><div class="vid-grid" id="videoGrid"></div></div>
   </div>
 </section>
 </main>
@@ -597,10 +694,10 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
         <p id="aboutText"></p>
         <p>HSC English (১ম ও ২য় পত্র) এবং ঢাকা বিশ্ববিদ্যালয় ভর্তি পরীক্ষার (মানবিক বিভাগ) English প্রস্তুতির জন্য তিনি ফ্রি Facebook Live ক্লাস, অনলাইন পেইড ব্যাচ এবং মোহাম্মদপুরে অফলাইন ব্যাচ পরিচালনা করেন।</p>
         <p id="offlineAddr" style="font-weight:600"></p>
-        <div class="sir-story" style="margin-top:16px"><h3>🎓 স্যারের ঢাবি যাত্রা</h3><p id="sirStoryAbout"></p></div>
+        <div class="sir-story" style="margin-top:16px"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg> স্যারের ঢাবি যাত্রা</h3><p id="sirStoryAbout"></p></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
           <button class="btn btn-red" onclick="go('courses')">কোর্সগুলো দেখুন</button>
-          <a class="btn btn-green" id="aboutWa" href="#" target="_blank" rel="noopener">💬 WhatsApp করুন</a>
+          <a class="btn btn-green" id="aboutWa" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp করুন</a>
         </div>
       </div>
     </div>
@@ -617,7 +714,7 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
 <main class="view" id="view-login">
 <section class="sec" style="min-height:70vh">
   <div class="wrap"><div class="auth-box">
-    <div class="steps"><span class="done">১. কোর্স বেছে নেওয়া ✓</span><span class="on">২. লগইন</span><span>৩. পেমেন্ট ও নিশ্চিত</span></div>
+    <div class="steps"><span class="done">১. কোর্স বেছে নেওয়া <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="on">২. লগইন</span><span>৩. পেমেন্ট ও নিশ্চিত</span></div>
     <h2>লগইন করুন</h2><p class="sub">আপনার অ্যাকাউন্টে ঢুকুন</p>
     <div class="demo-note">আপনার তথ্য শুধু কোর্স অ্যাক্সেসের জন্য ব্যবহৃত হবে।</div>
     <button class="gbtn" onclick="googleDemo()"><b style="color:#4285F4">G</b> Google দিয়ে লগইন করুন</button>
@@ -637,7 +734,7 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
 <main class="view" id="view-register">
 <section class="sec" style="min-height:70vh">
   <div class="wrap"><div class="auth-box">
-    <div class="steps"><span class="done">১. কোর্স বেছে নেওয়া ✓</span><span class="on">২. অ্যাকাউন্ট খুলুন</span><span>৩. পেমেন্ট ও নিশ্চিত</span></div>
+    <div class="steps"><span class="done">১. কোর্স বেছে নেওয়া <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="on">২. অ্যাকাউন্ট খুলুন</span><span>৩. পেমেন্ট ও নিশ্চিত</span></div>
     <h2>অ্যাকাউন্ট খুলুন</h2><p class="sub">কোর্স কিনতে প্রথমে অ্যাকাউন্ট খুলুন</p>
     <div class="demo-note">আপনার তথ্য শুধু কোর্স অ্যাক্সেসের জন্য ব্যবহৃত হবে।</div>
     <button class="gbtn" onclick="googleDemo()"><b style="color:#4285F4">G</b> Google দিয়ে সাইন আপ করুন</button>
@@ -669,7 +766,7 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
 <section class="sec" style="min-height:70vh"><div class="wrap">
   <div class="sec-head"><span class="kicker">পরীক্ষা</span><h2>মডেল টেস্ট ও MCQ প্র্যাকটিস</h2><p>আসন্ন মডেল টেস্টের সময়সূচি আর ছোট্ট MCQ প্র্যাকটিস</p></div>
   <div class="exam-grid" id="examGrid" style="margin-bottom:28px"></div>
-  <div class="panel" style="max-width:760px;margin:0 auto"><h3>✍️ MCQ প্র্যাকটিস</h3><p style="color:var(--muted)">সঠিক উত্তরে ক্লিক করুন — সাথে সাথে ফলাফল দেখাবে।</p><div id="quizWrap" style="margin-top:14px"></div></div>
+  <div class="panel" style="max-width:760px;margin:0 auto"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> MCQ প্র্যাকটিস</h3><p style="color:var(--muted)">সঠিক উত্তরে ক্লিক করুন — সাথে সাথে ফলাফল দেখাবে।</p><div id="quizWrap" style="margin-top:14px"></div></div>
 </div></section>
 </main>
 <!-- FREE BOOKING -->
@@ -682,7 +779,7 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
     <div class="fld"><label>আপনার নাম</label><input id="fbName" placeholder="আপনার নাম"></div>
     <div class="fld"><label>মোবাইল নম্বর *</label><input id="fbMobile" inputmode="tel" placeholder="01XXXXXXXXX"></div>
     <p class="err" id="fbErr"></p>
-    <button class="btn btn-green btn-block" onclick="submitFreeBook()">💬 WhatsApp-এ বুকিং পাঠান</button>
+    <button class="btn btn-green btn-block" onclick="submitFreeBook()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp-এ বুকিং পাঠান</button>
     <p style="text-align:center;color:var(--muted);font-size:.88rem;margin-top:10px">বুকিং সম্পন্ন হলে স্যার WhatsApp-এ ক্লাসের লিংক পাঠিয়ে দেবেন।</p>
   </div>
 </div></section>
@@ -693,7 +790,7 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
   <div class="sec-head"><span class="kicker">সার্টিফিকেট</span><h2>সার্টিফিকেট যাচাই</h2><p>অর্ডার নম্বর বা মোবাইল নম্বর দিয়ে আপনার ভর্তির তথ্য যাচাই করুন</p></div>
   <div class="panel">
     <div class="fld"><label>অর্ডার নম্বর / মোবাইল নম্বর</label><input id="certInput" placeholder="যেমন: MD12345678 বা 01XXXXXXXXX"></div>
-    <button class="btn btn-red btn-block" onclick="verifyCert()">🏅 যাচাই করুন</button>
+    <button class="btn btn-red btn-block" onclick="verifyCert()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg> যাচাই করুন</button>
     <div id="certResult" style="margin-top:16px"></div>
   </div>
 </div></section>
@@ -704,7 +801,7 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
 <section class="sec" style="min-height:70vh">
   <div class="wrap" style="max-width:760px">
     <div class="sec-head"><span class="kicker">ভর্তি</span><h2>কোর্স কেনা নিশ্চিত করুন</h2></div>
-    <div class="steps"><span class="done">১. কোর্স বেছে নেওয়া ✓</span><span class="done">২. লগইন ✓</span><span class="on">৩. পেমেন্ট ও নিশ্চিত</span></div>
+    <div class="steps"><span class="done">১. কোর্স বেছে নেওয়া <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="done">২. লগইন <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="on">৩. পেমেন্ট ও নিশ্চিত</span></div>
     <div id="checkoutWrap"></div>
   </div>
 </section>
@@ -750,10 +847,10 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
         <a href="#" onclick="go('mycourses');return false">আমার কোর্স</a>
       </div>
       <div><h4>যোগাযোগ</h4>
-        <a id="fWa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
-        <a id="fCall" href="#">📞 কল করুন</a>
-        <a id="fFb" href="#" target="_blank" rel="noopener">📘 Facebook পেজ</a>
-        <a id="fYt" href="#" target="_blank" rel="noopener">📺 YouTube চ্যানেল</a>
+        <a id="fWa" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> WhatsApp</a>
+        <a id="fCall" href="#"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> কল করুন</a>
+        <a id="fFb" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Facebook পেজ</a>
+        <a id="fYt" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg> YouTube চ্যানেল</a>
         <span id="fAddr" style="display:block;padding:4px 0"></span>
       </div>
       <div><h4>নীতি</h4>
@@ -770,10 +867,10 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
   </div>
 </footer>
 
-<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
 <div class="toast" id="toast"></div>
 
-<div class="modal" id="videoModal"><div class="sheet"><button class="x" onclick="closeModal('videoModal')">✕</button><div id="videoModalBody"></div></div></div>
+<div class="modal" id="videoModal"><div class="sheet"><button class="x" onclick="closeModal('videoModal')"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div id="videoModalBody"></div></div></div>
 
 <div class="modal" id="confirmModal"><div class="pin-box" style="max-width:400px">
   <h3>নিশ্চিত করুন</h3>
@@ -785,14 +882,14 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
 </div></div>
 
 <div class="modal" id="pinModal"><div class="pin-box">
-  <h3>🔐 Admin প্যানেল</h3>
+  <h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Admin প্যানেল</h3>
   <p style="color:var(--muted);font-size:.92rem">PIN দিন</p>
   <input type="password" id="pinInput" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')checkPin()">
   <label style="display:block;text-align:left;font-weight:700;margin:12px 0 6px">আপনার রোল বেছে নিন</label>
   <select id="roleSelect" style="width:100%;padding:11px;border:2px solid var(--line);border-radius:12px">
-    <option value="super">👑 Super Admin — স্যার (সবকিছু)</option>
-    <option value="teacher">👨‍🏫 Teacher — শুধু কোর্স/ভিডিও/রুটিন</option>
-    <option value="support">🎧 Support — ভর্তি/অর্ডার/রিভিউ/FAQ</option>
+    <option value="super"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg> Super Admin — স্যার (সবকিছু)</option>
+    <option value="teacher"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Teacher — শুধু কোর্স/ভিডিও/রুটিন</option>
+    <option value="support"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg> Support — ভর্তি/অর্ডার/রিভিউ/FAQ</option>
   </select>
   <p style="color:var(--muted);font-size:.85rem;margin-top:8px">প্রতিটি রোলের জন্য আলাদা পারমিশন প্রযোজ্য — যার যেটুকু দরকার শুধু সেটুকুই দেখবেন।</p>
   <button class="btn btn-red btn-block" onclick="checkPin()">ঢুকুন</button>
@@ -801,9 +898,9 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
 </div></div>
 
 <div class="admin" id="adminPanel">
-  <div class="admin-bar"><b>⚙️ Admin প্যানেল — Mission ঢাবি</b><span id="roleBadge" class="badge badge-red">Super Admin</span><span class="sp"></span>
-    <button onclick="exportBackup()">⬇️ ব্যাকআপ</button>
-    <button onclick="closeAdmin()">✕ বন্ধ করুন</button>
+  <div class="admin-bar"><b><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Admin প্যানেল — Mission ঢাবি</b><span id="roleBadge" class="badge badge-red">Super Admin</span><span class="sp"></span>
+    <button onclick="exportBackup()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> ব্যাকআপ</button>
+    <button onclick="closeAdmin()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> বন্ধ করুন</button>
   </div>
   <div class="admin-tabs" id="adminTabs">
     <button data-tab="courses" class="on" onclick="showTab('courses')">কোর্স</button>
@@ -820,10 +917,10 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
     <button data-tab="backup" onclick="showTab('backup')">ব্যাকআপ</button>
   </div>
   <div class="admin-body">
-    <div class="note">💡 এখানে যা বদলাবেন তা <b>এই ব্রাউজারেই</b> সেভ থাকে। সবার জন্য স্থায়ী করতে ব্যাকআপ ফাইলটি Sakib-কে পাঠান — তিনি সাইটে বসিয়ে দেবেন। ছবি/ভিডিও ফাইল সরাসরি দিলেও তা এই ব্রাউজারেই থাকে; স্থায়ী করতে লিংক ব্যবহার করুন বা Sakib-কে পাঠান।</div>
+    <div class="note"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> এখানে যা বদলাবেন তা <b>এই ব্রাউজারেই</b> সেভ থাকে। সবার জন্য স্থায়ী করতে ব্যাকআপ ফাইলটি Sakib-কে পাঠান — তিনি সাইটে বসিয়ে দেবেন। ছবি/ভিডিও ফাইল সরাসরি দিলেও তা এই ব্রাউজারেই থাকে; স্থায়ী করতে লিংক ব্যবহার করুন বা Sakib-কে পাঠান।</div>
 
     <div id="tab-courses">
-      <div class="apanel"><h3 id="courseFormTitle">➕ নতুন কোর্স যোগ করুন</h3>
+      <div class="apanel"><h3 id="courseFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> নতুন কোর্স যোগ করুন</h3>
         <div class="aform">
           <div><label>কোর্সের নাম *</label><input id="cName" placeholder="যেমন: HSC English Paid Batch"></div>
           <div><label>কার জন্য</label><input id="cFor" placeholder="যেমন: HSC 2027 ব্যাচ"></div>
@@ -852,27 +949,27 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
           <label class="chk"><input type="checkbox" id="cHidden"> সাইটে লুকিয়ে রাখুন</label>
         </div>
         <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-          <button class="btn btn-green btn-sm" onclick="saveCourse()">💾 সেভ করুন</button>
+          <button class="btn btn-green btn-sm" onclick="saveCourse()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button>
           <button class="btn btn-outline btn-sm" onclick="resetCourseForm()">নতুন ফর্ম</button>
         </div>
       </div>
-      <div class="apanel"><h3>📋 সব কোর্স</h3><div id="adminCourseList"></div></div>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> সব কোর্স</h3><div id="adminCourseList"></div></div>
     </div>
 
     <div id="tab-categories" style="display:none">
-      <div class="apanel"><h3 id="catFormTitle">➕ নতুন ক্যাটাগরি যোগ করুন</h3>
+      <div class="apanel"><h3 id="catFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> নতুন ক্যাটাগরি যোগ করুন</h3>
         <div class="aform">
           <div><label>ক্যাটাগরির নাম *</label><input id="catName" placeholder="যেমন: HSC English"></div>
-          <div><label>আইকন (ইমোজি)</label><input id="catIcon" placeholder="📚"></div>
+          <div><label>আইকন নাম (ঐচ্ছিক)</label><input id="catIcon" placeholder="book-open"></div>
           <label class="chk"><input type="checkbox" id="catHidden"> লুকিয়ে রাখুন</label>
         </div>
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveCategory()">💾 সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetCatForm()">নতুন ফর্ম</button></div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveCategory()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetCatForm()">নতুন ফর্ম</button></div>
       </div>
-      <div class="apanel"><h3>📋 সব ক্যাটাগরি</h3><div id="adminCatList"></div></div>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> সব ক্যাটাগরি</h3><div id="adminCatList"></div></div>
     </div>
 
     <div id="tab-curriculum" style="display:none">
-      <div class="apanel"><h3>🎬 কারিকুলাম — মডিউল → টপিক → লেকচার</h3>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> কারিকুলাম — মডিউল → টপিক → লেকচার</h3>
         <p class="note">প্রিমিয়াম লেকচার লক থাকে — শুধু ভর্তি হওয়া শিক্ষার্থী দেখতে পায়। <b>ফ্রি</b> টিক দিলে সবাই দেখতে পাবে (ফ্রি ক্লাসের জন্য)। ভিডিও YouTube/Facebook লিংক দিন। সরাসরি ভিডিও ফাইল দিলে তা এই ব্রাউজারেই থাকবে।</p>
         <div class="aform"><div class="full"><label>কোন কোর্সের কারিকুলাম?</label><select id="curCourse" onchange="renderCurriculumAdmin()"></select></div></div>
         <div id="curAdminWrap" style="margin-top:16px"></div>
@@ -880,7 +977,7 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
     </div>
 
     <div id="tab-schedule" style="display:none">
-      <div class="apanel"><h3 id="schedFormTitle">➕ রুটিনে ক্লাস যোগ করুন</h3>
+      <div class="apanel"><h3 id="schedFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> রুটিনে ক্লাস যোগ করুন</h3>
         <div class="aform">
           <div><label>দিন</label><select id="sDay"><option>শনিবার</option><option>রবিবার</option><option>সোমবার</option><option>মঙ্গলবার</option><option>বুধবার</option><option>বৃহস্পতিবার</option><option>শুক্রবার</option></select></div>
           <div><label>সময়</label><input id="sTime" placeholder="রাত ৮টা"></div>
@@ -888,24 +985,24 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
           <div><label>বিষয়/অধ্যায়</label><input id="sTopic" placeholder="Completing Sentence"></div>
           <div class="full"><label>জয়েন লিংক (খালি রাখলে Facebook পেজ)</label><input id="sJoin" placeholder="https://www.facebook.com/3dhaka"></div>
         </div>
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveSched()">💾 সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetSchedForm()">নতুন ফর্ম</button></div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveSched()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetSchedForm()">নতুন ফর্ম</button></div>
       </div>
-      <div class="apanel"><h3>📋 বর্তমান রুটিন</h3><div id="adminSchedList"></div></div>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> বর্তমান রুটিন</h3><div id="adminSchedList"></div></div>
     </div>
 
     <div id="tab-videos" style="display:none">
-      <div class="apanel"><h3 id="vidFormTitle">➕ ফ্রি ক্লাসের ভিডিও যোগ করুন</h3>
+      <div class="apanel"><h3 id="vidFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ফ্রি ক্লাসের ভিডিও যোগ করুন</h3>
         <div class="aform">
           <div class="full"><label>ভিডিওর শিরোনাম *</label><input id="vTitle" placeholder="HSC English Class 01 — Completing Sentence"></div>
           <div class="full"><label>ভিডিও লিংক (YouTube/Facebook) *</label><input id="vUrl" placeholder="https://www.youtube.com/watch?v=..."></div>
         </div>
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveVideo()">💾 সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetVidForm()">নতুন ফর্ম</button></div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveVideo()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetVidForm()">নতুন ফর্ম</button></div>
       </div>
-      <div class="apanel"><h3>📋 সব ফ্রি ভিডিও</h3><div id="adminVideoList"></div></div>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> সব ফ্রি ভিডিও</h3><div id="adminVideoList"></div></div>
     </div>
 
     <div id="tab-reviews" style="display:none">
-      <div class="apanel"><h3 id="revFormTitle">➕ শিক্ষার্থীর মতামত যোগ করুন</h3>
+      <div class="apanel"><h3 id="revFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> শিক্ষার্থীর মতামত যোগ করুন</h3>
         <div class="aform">
           <div><label>শিক্ষার্থীর নাম *</label><input id="rName" placeholder="নাম"></div>
           <div><label>কলেজ/ব্যাচ</label><input id="rMeta" placeholder="HSC 2027, ঢাকা কলেজ"></div>
@@ -914,68 +1011,68 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
           <label class="chk" style="align-self:end"><input type="checkbox" id="rSample"> এটি স্যাম্পল/ডেমো রিভিউ</label>
           <div class="full"><label>মতামত *</label><textarea id="rText" placeholder="শিক্ষার্থী যা বলেছে"></textarea></div>
         </div>
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveReview()">💾 সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetRevForm()">নতুন ফর্ম</button></div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveReview()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetRevForm()">নতুন ফর্ম</button></div>
       </div>
-      <div class="apanel"><h3>📋 সব মতামত</h3><div id="adminReviewList"></div></div>
-      <div class="apanel"><h3 id="resFormTitle">🎓 চান্স পাওয়া শিক্ষার্থী যোগ করুন</h3>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> সব মতামত</h3><div id="adminReviewList"></div></div>
+      <div class="apanel"><h3 id="resFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg> চান্স পাওয়া শিক্ষার্থী যোগ করুন</h3>
         <div class="aform">
           <div><label>শিক্ষার্থীর নাম *</label><input id="resName" placeholder="নাম"></div>
           <div><label>বিশ্ববিদ্যালয়/ইউনিট</label><input id="resUni" placeholder="ঢাকা বিশ্ববিদ্যালয় (B ইউনিট)"></div>
           <div><label>সাল/ব্যাচ</label><input id="resYear" placeholder="ভর্তি ২০২৫"></div>
           <label class="chk" style="align-self:end"><input type="checkbox" id="resSample"> এটি স্যাম্পল/ডেমো</label>
         </div>
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveResult()">💾 সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetResForm()">নতুন ফর্ম</button></div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveResult()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetResForm()">নতুন ফর্ম</button></div>
       </div>
-      <div class="apanel"><h3>📋 রেজাল্ট তালিকা</h3><div id="adminResultList"></div></div>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> রেজাল্ট তালিকা</h3><div id="adminResultList"></div></div>
     </div>
 
     <div id="tab-faqs" style="display:none">
-      <div class="apanel"><h3 id="faqFormTitle">➕ নতুন প্রশ্ন যোগ করুন</h3>
+      <div class="apanel"><h3 id="faqFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> নতুন প্রশ্ন যোগ করুন</h3>
         <div class="aform">
           <div class="full"><label>প্রশ্ন *</label><input id="fqQ" placeholder="যেমন: ক্লাস কিভাবে হবে?"></div>
           <div class="full"><label>উত্তর *</label><textarea id="fqA" placeholder="উত্তর লিখুন"></textarea></div>
         </div>
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveFaq()">💾 সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetFaqForm()">নতুন ফর্ম</button></div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveFaq()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetFaqForm()">নতুন ফর্ম</button></div>
       </div>
-      <div class="apanel"><h3>📋 সব প্রশ্ন</h3><div id="adminFaqList"></div></div>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> সব প্রশ্ন</h3><div id="adminFaqList"></div></div>
     </div>
 
     
     <div id="tab-notes" style="display:none">
-      <div class="apanel"><h3 id="noteFormTitle">➕ নোট / লেকচার শিট যোগ করুন</h3>
+      <div class="apanel"><h3 id="noteFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> নোট / লেকচার শিট যোগ করুন</h3>
         <div class="aform">
           <div class="full"><label>শিরোনাম *</label><input id="nTitle" placeholder="যেমন: Completing Sentence — লেকচার শিট"></div>
           <div class="full"><label>PDF / ফাইলের লিংক (Google Drive / PDF লিংক)</label><input id="nUrl" placeholder="https://..."></div>
           <div><label>কোন কোর্সের জন্য</label><select id="nCourse"></select></div>
           <label class="chk" style="align-self:end"><input type="checkbox" id="nFree"> ফ্রি (সবাই ডাউনলোড করতে পারবে)</label>
         </div>
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveNote()">💾 সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetNoteForm()">নতুন ফর্ম</button></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveNote()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetNoteForm()">নতুন ফর্ম</button></div>
       </div>
-      <div class="apanel"><h3>📋 সব নোট ও শিট</h3><div id="adminNoteList"></div></div>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> সব নোট ও শিট</h3><div id="adminNoteList"></div></div>
     </div>
     <div id="tab-exams" style="display:none">
-      <div class="apanel"><h3 id="examFormTitle">➕ মডেল টেস্ট / পরীক্ষা যোগ করুন</h3>
+      <div class="apanel"><h3 id="examFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> মডেল টেস্ট / পরীক্ষা যোগ করুন</h3>
         <div class="aform">
           <div class="full"><label>পরীক্ষার নাম *</label><input id="eTitle" placeholder="যেমন: মডেল টেস্ট ০১ — HSC English 1st Paper"></div>
           <div><label>তারিখ ও সময়</label><input id="eWhen" placeholder="যেমন: শুক্রবার রাত ৯টা"></div>
           <div class="full"><label>বিবরণ</label><textarea id="eDesc" placeholder="কোন অধ্যায়, কত নম্বর, কিভাবে দেবে..."></textarea></div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveExam()">💾 সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetExamForm()">নতুন ফর্ম</button></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveExam()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetExamForm()">নতুন ফর্ম</button></div>
       </div>
-      <div class="apanel"><h3>📋 সব পরীক্ষা</h3><div id="adminExamList"></div></div>
-      <div class="apanel"><h3 id="fcFormTitle">➕ আসন্ন ফ্রি ক্লাস যোগ করুন (বুকিংয়ের জন্য)</h3>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> সব পরীক্ষা</h3><div id="adminExamList"></div></div>
+      <div class="apanel"><h3 id="fcFormTitle"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> আসন্ন ফ্রি ক্লাস যোগ করুন (বুকিংয়ের জন্য)</h3>
         <div class="aform">
           <div class="full"><label>ক্লাসের নাম *</label><input id="fcTitle" placeholder="যেমন: ফ্রি ক্লাস — Right Form of Verb"></div>
           <div><label>দিন ও সময়</label><input id="fcWhen" placeholder="যেমন: শনিবার রাত ৮টা"></div>
           <div><label>ব্যাচ</label><select id="fcCourse"></select></div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveFreeClass()">💾 সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetFcForm()">নতুন ফর্ম</button></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveFreeClass()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetFcForm()">নতুন ফর্ম</button></div>
       </div>
-      <div class="apanel"><h3>📋 সব ফ্রি ক্লাস</h3><div id="adminFcList"></div></div>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> সব ফ্রি ক্লাস</h3><div id="adminFcList"></div></div>
     </div>
 
     <div id="tab-settings" style="display:none">
-      <div class="apanel"><h3>⚙️ সাইট সেটিংস ও পেমেন্ট</h3>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> সাইট সেটিংস ও পেমেন্ট</h3>
         <div class="aform">
           <div><label>সাইটের নাম</label><input id="stName"></div>
           <div><label>লোগোর অক্ষর</label><input id="stLogo" maxlength="2" placeholder="M"></div>
@@ -1007,33 +1104,33 @@ input,select,textarea{background:rgba(255,255,255,.06);color:var(--ink);border-c
           <div class="full"><label>রিফান্ড নীতি (Refund)</label><textarea id="stRefund"></textarea></div>
           <div><label>নতুন Admin PIN (খালি রাখলে আগেরটাই)</label><input id="stPin" placeholder="নতুন PIN"></div>
         </div>
-        <button class="btn btn-green btn-sm" style="margin-top:14px" onclick="saveSettings()">💾 সেটিংস সেভ করুন</button>
+        <button class="btn btn-green btn-sm" style="margin-top:14px" onclick="saveSettings()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> সেটিংস সেভ করুন</button>
       </div>
     </div>
 
     
     <div id="tab-orders" style="display:none">
-      <div class="apanel"><h3>🧾 ভর্তি / অর্ডারের তালিকা (এই ব্রাউজারের ডেটা)</h3><div id="adminOrderList"></div>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8"/></svg> ভর্তি / অর্ডারের তালিকা (এই ব্রাউজারের ডেটা)</h3><div id="adminOrderList"></div>
       <p style="color:var(--muted);margin-top:10px">আসল সাইটে সব ভর্তি সার্ভারে জমা হবে — Support টিম এখান থেকে পেমেন্ট যাচাই করে ভর্তি নিশ্চিত করবে।</p></div>
-      <div class="apanel"><h3>👥 রোল ও পারমিশন — প্রফেশনাল সিস্টেম কেমন হবে</h3>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> রোল ও পারমিশন — প্রফেশনাল সিস্টেম কেমন হবে</h3>
       <p><b>এই ওয়েবসাইটে:</b> Admin প্যানেলের প্রবেশপথ ভিজিটরদের জন্য লুকানো — ঠিকানার শেষে <b>#sir-admin</b> যোগ করে PIN দিয়ে ঢুকতে হয়। PIN শুধু সামনের সুরক্ষা; ডেটা এই ব্রাউজারেই থাকে।</p>
       <p style="margin-top:8px"><b>আসল প্রফেশনাল সাইট:</b> Admin থাকবে নিজের ডোমেইনে সার্ভারে — যেমন <b>yoursite.com/wp-admin</b> (WordPress + LMS)। ডেটা অনলাইন ডাটাবেজে থাকবে, যেকোনো ডিভাইস থেকে লগইন করে বদলালে সব ভিজিটর দেখবে।</p>
       <ul style="margin:10px 0 0 18px;line-height:1.9">
-        <li><b>👑 Super Admin (স্যার):</b> সবকিছু — কোর্স, দাম, পেমেন্ট, সেটিংস, কাকে অ্যাক্সেস দেবেন/নেবেন তাও তিনি ঠিক করবেন।</li>
-        <li><b>👨‍🏫 Teacher:</b> শুধু নিজের কোর্স — ভিডিও/লেকচার, রুটিন, লাইভ ক্লাসের লিংক, নোট। দাম/পেমেন্ট বদলাতে পারবেন না।</li>
-        <li><b>🎧 Manager / Support:</b> ভর্তি ও অর্ডার দেখা, পেমেন্ট যাচাই, WhatsApp সাপোর্ট, রিভিউ/FAQ। কোর্সের দাম বদলাতে পারবেন না।</li>
-        <li><b>🎓 Student:</b> শুধু নিজের "আমার কোর্স" — কেনা কোর্সের ক্লাস, নোট, পরীক্ষা।</li>
+        <li><b><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg> Super Admin (স্যার):</b> সবকিছু — কোর্স, দাম, পেমেন্ট, সেটিংস, কাকে অ্যাক্সেস দেবেন/নেবেন তাও তিনি ঠিক করবেন।</li>
+        <li><b><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Teacher:</b> শুধু নিজের কোর্স — ভিডিও/লেকচার, রুটিন, লাইভ ক্লাসের লিংক, নোট। দাম/পেমেন্ট বদলাতে পারবেন না।</li>
+        <li><b><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg> Manager / Support:</b> ভর্তি ও অর্ডার দেখা, পেমেন্ট যাচাই, WhatsApp সাপোর্ট, রিভিউ/FAQ। কোর্সের দাম বদলাতে পারবেন না।</li>
+        <li><b><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg> Student:</b> শুধু নিজের "আমার কোর্স" — কেনা কোর্সের ক্লাস, নোট, পরীক্ষা।</li>
       </ul>
       <p style="margin-top:8px;color:var(--muted)">একজন এক কাজ — যার যেটুকু দরকার শুধু সেটুকুই দেখবে। এতে ভুলও কম হয়, নিরাপত্তাও থাকে।</p></div>
     </div>
 
     <div id="tab-backup" style="display:none">
-      <div class="apanel"><h3>💾 ব্যাকআপ ও রিস্টোর</h3>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> ব্যাকআপ ও রিস্টোর</h3>
         <p style="color:var(--muted);margin-bottom:14px">সব কোর্স, কারিকুলাম, রুটিন, রিভিউ ও সেটিংস একটা ফাইলে ডাউনলোড করে রাখুন। সবার জন্য স্থায়ী করতে এই ফাইল Sakib-কে পাঠান।</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-green btn-sm" onclick="exportBackup()">⬇️ ব্যাকআপ ডাউনলোড</button>
-          <label class="btn btn-outline btn-sm" style="cursor:pointer">⬆️ ব্যাকআপ আপলোড<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>
-          <button class="btn btn-sm" style="background:#FDECEC;color:var(--red)" onclick="resetAll()">↺ প্রাথমিক ডাটায় ফিরুন</button>
+          <button class="btn btn-green btn-sm" onclick="exportBackup()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> ব্যাকআপ ডাউনলোড</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg> ব্যাকআপ আপলোড<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>
+          <button class="btn btn-sm" style="background:#FDECEC;color:var(--red)" onclick="resetAll()"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg> প্রাথমিক ডাটায় ফিরুন</button>
         </div>
       </div>
     </div>
@@ -1049,7 +1146,10 @@ const en2bn=s=>String(s).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const taka=n=>"৳"+en2bn(Number(n||0).toLocaleString("en-IN"));
 const uid=()=>"id"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const starsHtml=r=>{const n=Math.round(Number(r||0));return "★".repeat(Math.max(0,Math.min(5,n)))+"☆".repeat(5-Math.max(0,Math.min(5,n)));};
+const ICONS={"search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "check-circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "key": "<circle cx=\"7.5\" cy=\"15.5\" r=\"4.5\"/><path d=\"m10.8 12.2 9.7-9.7M15 8l3 3\"/>", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/>", "message": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "play": "<path d=\"m6 4 14 8-14 8z\"/>", "video": "<path d=\"m22 8-6 4 6 4V8Z\"/><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "book-open": "<path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/>", "book": "<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20\"/>", "library": "<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>", "graduation": "<path d=\"M22 10 12 5 2 10l10 5 10-5z\"/><path d=\"M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5\"/><path d=\"M22 10v6\"/>", "award": "<circle cx=\"12\" cy=\"8\" r=\"6\"/><path d=\"M15.5 13 17 22l-5-3-5 3 1.5-9\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "star": "<path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z\"/>", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M12 3v12\"/>", "file-text": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8M16 13H8M16 17H8\"/>", "clipboard": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M9 12h6M9 16h4\"/>", "edit": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/>", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>", "settings": "<path d=\"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M20 18h0\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>", "card": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 10h20\"/>", "crown": "<path d=\"m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z\"/><path d=\"M5 20h14\"/>", "headphones": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\"/>", "building": "<path d=\"M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18\"/><path d=\"M2 22h20\"/><path d=\"M10 22v-4h4v4\"/><path d=\"M8 6h1M8 10h1M8 14h1M15 6h1M15 10h1M15 14h1\"/>", "youtube": "<path d=\"M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17\"/><path d=\"m10 15 5-3-5-3z\"/>", "facebook": "<path d=\"M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z\"/>", "share": "<path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/><path d=\"m16 6-4-4-4 4\"/><path d=\"M12 2v13\"/>", "bulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/><path d=\"M8 8h8M8 12h8\"/>", "smartphone": "<rect x=\"7\" y=\"2\" width=\"10\" height=\"20\" rx=\"2\"/><path d=\"M12 18h.01\"/>", "refresh": "<path d=\"M21 12a9 9 0 1 1-2.64-6.36L21 8\"/><path d=\"M21 3v5h-5\"/>", "pen": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z\"/>", "inbox": "<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "arrow-left": "<path d=\"M19 12H5\"/><path d=\"m12 19-7-7 7-7\"/>", "layers": "<path d=\"m12 2 10 5-10 5L2 7z\"/><path d=\"m2 17 10 5 10-5\"/><path d=\"m2 12 10 5 10-5\"/>", "cart": "<circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/>"};
+function ic(n,cls){return '<svg class="svgic '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||ICONS.book)+'</svg>';}
+function catIc(c){const m={"cat-hsc1":"book-open","cat-hsc2":"book","cat-full":"library","cat-du":"graduation","cat-offline":"building","cat-free":"video"};const n=m[c.id]||(ICONS[c.icon]?c.icon:"book");return ic(n);}
+const starsHtml=r=>{const n=Math.max(0,Math.min(5,Math.round(Number(r||0))));let h="";for(let i=0;i<5;i++){h+='<svg class="svgic '+(i<n?"st-on":"st-off")+'" viewBox="0 0 24 24" fill="'+(i<n?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS.star+'</svg>';}return h;};
 
 function sampleModules(prefix){
   return [
@@ -1064,12 +1164,12 @@ function sampleModules(prefix){
 function defaults(){
   return {
     categories:[
-      {id:"cat-hsc1",name:"HSC English 1st Paper",icon:"📘",hidden:false},
-      {id:"cat-hsc2",name:"HSC English 2nd Paper",icon:"📗",hidden:false},
-      {id:"cat-full",name:"HSC English Full Batch",icon:"📚",hidden:false},
-      {id:"cat-du",name:"ঢাবি ভর্তি (মানবিক)",icon:"🎓",hidden:false},
-      {id:"cat-offline",name:"অফলাইন ব্যাচ (মোহাম্মদপুর)",icon:"🏫",hidden:false},
-      {id:"cat-free",name:"ফ্রি লাইভ ক্লাস",icon:"🎬",hidden:false}
+      {id:"cat-hsc1",name:"HSC English 1st Paper",icon:"book-open",hidden:false},
+      {id:"cat-hsc2",name:"HSC English 2nd Paper",icon:"book",hidden:false},
+      {id:"cat-full",name:"HSC English Full Batch",icon:"library",hidden:false},
+      {id:"cat-du",name:"ঢাবি ভর্তি (মানবিক)",icon:"graduation",hidden:false},
+      {id:"cat-offline",name:"অফলাইন ব্যাচ (মোহাম্মদপুর)",icon:"building",hidden:false},
+      {id:"cat-free",name:"ফ্রি লাইভ ক্লাস",icon:"video",hidden:false}
     ],
     courses:[
       {id:"hsc-eng-1st",name:"HSC English 1st Paper Paid Batch",forWhom:"HSC 2027 / 2028 ব্যাচ (মানবিক)",categoryId:"cat-hsc1",price:1200,oldPrice:1800,per:"পুরো কোর্স",mode:"অনলাইন",img:"img/course-english.jpg",video:"",offerText:"৫ দিন বাকি",couponCode:"DU200",couponDiscount:200,students:0,rating:4.8,ratingCount:0,bundleIds:[],access:"১২ মাস",
@@ -1270,11 +1370,11 @@ function isEnrolled(courseId){ const s=getSession(); if(!s) return false; return
 function renderAuth(){
   const s=getSession();
   $("#authArea").innerHTML=s
-    ? `<button class="btn btn-green btn-sm" onclick="go('mycourses')">👤 ${esc(s.name.split(" ")[0])}</button> <button class="btn btn-outline btn-sm" onclick="logout()">লগআউট</button>`
-    : `<button class="btn-login-top" onclick="go('login')">🔑 লগইন / সাইন আপ</button>`;
+    ? `<button class="btn btn-green btn-sm" onclick="go('mycourses')">${ic('user')} ${esc(s.name.split(" ")[0])}</button> <button class="btn btn-outline btn-sm" onclick="logout()">লগআউট</button>`
+    : `<button class="btn-login-top" onclick="go('login')">${ic('key')} লগইন / সাইন আপ</button>`;
 }
 window.logout=function(){ setSession(null); toast("লগআউট হয়েছে"); go("home"); };
-window.googleDemo=function(){ setSession({name:"শিক্ষার্থী",mobile:"01000000000",google:true}); toast("লগইন হয়েছে ✅"); afterAuth(); };
+window.googleDemo=function(){ setSession({name:"শিক্ষার্থী",mobile:"01000000000",google:true}); toast("লগইন হয়েছে"); afterAuth(); };
 function afterAuth(){ if(checkoutId){ openCheckout(checkoutId); } else go("mycourses"); }
 window.doRegister=function(e){
   e.preventDefault();
@@ -1284,7 +1384,7 @@ window.doRegister=function(e){
   const list=getStudents();
   if(list.some(x=>x.mobile===mob)){ err.textContent="এই মোবাইল নম্বরে আগেই অ্যাকাউন্ট আছে — লগইন করুন"; err.style.display="block"; return false; }
   list.push({name,mobile:mob,pass:p1}); setStudents(list);
-  setSession({name,mobile:mob}); toast("অ্যাকাউন্ট তৈরি হয়েছে ✅"); afterAuth(); return false;
+  setSession({name,mobile:mob}); toast("অ্যাকাউন্ট তৈরি হয়েছে"); afterAuth(); return false;
 };
 window.doLogin=function(e){
   e.preventDefault();
@@ -1292,7 +1392,7 @@ window.doLogin=function(e){
   const u=getStudents().find(x=>x.mobile===mob&&x.pass===pass);
   const err=$("#liErr");
   if(!u){ err.textContent="মোবাইল নম্বর বা পাসওয়ার্ড ভুল — অ্যাকাউন্ট না থাকলে সাইন আপ করুন"; err.style.display="block"; return false; }
-  setSession({name:u.name,mobile:u.mobile}); toast("লগইন হয়েছে ✅"); afterAuth(); return false;
+  setSession({name:u.name,mobile:u.mobile}); toast("লগইন হয়েছে"); afterAuth(); return false;
 };
 
 /* ===== Settings-driven ===== */
@@ -1321,10 +1421,10 @@ function applySettings(){
   $("#ctaWa").href=waLink("আসসালামু আলাইকুম, আমি কোর্স সম্পর্কে জানতে চাই।");
   $("#aboutWa").href=waLink("আসসালামু আলাইকুম স্যার, আমি কোর্স সম্পর্কে জানতে চাই।");
   $("#fWa").href=waLink("আসসালামু আলাইকুম, আমি কোর্স সম্পর্কে জানতে চাই।");
-  $("#fWa").textContent="💬 WhatsApp: "+s.whatsapp;
+  $("#fWa").innerHTML=ic("message")+" WhatsApp: "+s.whatsapp;
   const tel="tel:+880"+String(s.call||"").replace(/\D/g,"").replace(/^880/,"").replace(/^0/,"");
-  $("#fCall").href=tel; $("#fCall").textContent="📞 কল: "+s.call;
-  $("#hPhone").textContent="📞 "+s.call;
+  $("#fCall").href=tel; $("#fCall").innerHTML=ic("phone")+" কল: "+s.call;
+  $("#hPhone").innerHTML=ic("phone")+" "+s.call;
   $("#ctaSupport").textContent="সাপোর্ট টাইম: "+(s.supportTime||"সকাল ১০টা – রাত ১০টা");
   $("#fSupport").textContent="সাপোর্ট: "+(s.supportTime||"");
   $("#statsGrid").innerHTML=(s.stats||[]).map(x=>`<div class="stat"><div class="v">${esc(x.v)}</div><div class="l">${esc(x.l)}</div></div>`).join("");
@@ -1335,8 +1435,8 @@ function applySettings(){
 function catName(id){ const c=DB.categories.find(x=>x.id===id); return c?c.name:""; }
 function renderCategories(){
   const cats=DB.categories.filter(c=>!c.hidden);
-  $("#catMenu").innerHTML=cats.map(c=>`<a href="#" onclick="filterCat('${c.id}');return false">${esc(c.icon||"📚")} ${esc(c.name)}</a>`).join("")+`<a href="#" onclick="filterCat('all');return false">সব কোর্স</a>`;
-  $("#catGrid").innerHTML=cats.map(c=>{ const n=DB.courses.filter(x=>!x.hidden&&x.categoryId===c.id).length; return `<div class="cat-tile" onclick="filterCat('${c.id}')"><span class="ic">${esc(c.icon||"📚")}</span><b>${esc(c.name)}</b><small>${en2bn(n)}টি কোর্স</small></div>`; }).join("");
+  $("#catMenu").innerHTML=cats.map(c=>`<a href="#" onclick="filterCat('${c.id}');return false">${catIc(c)} ${esc(c.name)}</a>`).join("")+`<a href="#" onclick="filterCat('all');return false">সব কোর্স</a>`;
+  $("#catGrid").innerHTML=cats.map(c=>{ const n=DB.courses.filter(x=>!x.hidden&&x.categoryId===c.id).length; return `<div class="cat-tile" onclick="filterCat('${c.id}')"><span class="ic">${catIc(c)}</span><b>${esc(c.name)}</b><small>${en2bn(n)}টি কোর্স</small></div>`; }).join("");
   $("#chipRow").innerHTML=`<button class="chip ${activeCat==="all"?"on":""}" onclick="activeCat='all';renderCourseList()">সব</button>`+cats.map(c=>`<button class="chip ${activeCat===c.id?"on":""}" onclick="activeCat='${c.id}';renderCourseList()">${esc(c.name)}</button>`).join("");
   $("#posterRow").innerHTML=DB.courses.filter(c=>!c.hidden).slice(0,4).map(c=>`<div class="poster" onclick="openDetail('${c.id}')"><img src="${esc(c.img||"img/course-english.jpg")}" onerror="this.src='img/course-english.jpg'" alt="${esc(c.name)}"><span>${esc(c.name)}</span></div>`).join("");
 }
@@ -1350,7 +1450,7 @@ function isFreeCourse(c){ return Number(c.price||0)===0; }
 function courseReviewsFor(c){ return (DB.reviews||[]).filter(r=>!r.hidden&&r.courseId===c.id); }
 function reviewStats(c){ const list=courseReviewsFor(c); if(!list.length) return {count:0,avg:0}; const avg=list.reduce((s,r)=>s+Number(r.stars||5),0)/list.length; return {count:list.length,avg:Math.round(avg*10)/10}; }
 function ratingHtml(c){ const st=reviewStats(c); if(!st.count) return `<span class="badge badge-green">নতুন কোর্স</span>`; return `<span class="stars">${starsHtml(st.avg)}</span> ${en2bn(st.avg)} (${en2bn(st.count)} রিভিউ)`; }
-function studentsHtml(c){ return Number(c.students||0)>0?` · 👥 ${en2bn(c.students)} শিক্ষার্থী`:""; }
+function studentsHtml(c){ return Number(c.students||0)>0?` · ${ic('users')} ${en2bn(c.students)} শিক্ষার্থী`:""; }
 function cleanUrl(u){ const s=String(u||"").trim(); if(!s) return ""; if(/^https?:\/\/(www\.)?facebook\.com\/3dhaka\/?$/i.test(s)) return ""; return s; }
 function isFbPageRoot(u){ return /^https?:\/\/(www\.)?facebook\.com\/3dhaka\/?$/i.test(String(u||"").trim()); }
 function courseCard(c){
@@ -1370,7 +1470,7 @@ function courseCard(c){
       <div class="price-row"><span class="price">${isFreeCourse(c)?"ফ্রি":taka(c.price)}</span>${c.oldPrice?`<span class="old">${taka(c.oldPrice)}</span>`:""}<span class="per">${esc(c.per||"")}</span></div>
       <div class="acts">
         <button class="btn btn-outline btn-sm" onclick="openDetail('${c.id}')">বিস্তারিত</button>
-        ${enrolled?`<button class="btn btn-green btn-sm" onclick="openDetail('${c.id}')">✅ ক্লাস দেখুন</button>`:(isFreeCourse(c)?`<button class="btn btn-green btn-sm" onclick="go('freebook')">ফ্রি ক্লাসে যোগ দিন</button>`:`<button class="btn btn-red btn-sm" onclick="buyCourse('${c.id}')">কোর্সটি কিনুন</button>`)}
+        ${enrolled?`<button class="btn btn-green btn-sm" onclick="openDetail('${c.id}')">${ic('check-circle')} ক্লাস দেখুন</button>`:(isFreeCourse(c)?`<button class="btn btn-green btn-sm" onclick="go('freebook')">ফ্রি ক্লাসে যোগ দিন</button>`:`<button class="btn btn-red btn-sm" onclick="buyCourse('${c.id}')">কোর্সটি কিনুন</button>`)}
       </div>
     </div></article>`;
 }
@@ -1385,9 +1485,9 @@ function renderCoursesInto(el,filtered){
 }
 function renderPopular(){ renderCoursesInto($("#popularGrid"),false); }
 window.copyCoupon=function(code){
-  const done=()=>toast("কুপন কোড কপি হয়েছে: "+code+" ✅");
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done).catch(()=>toast("কুপন কোড: "+code));
-  else toast("কুপন কোড: "+code);
+  const done=()=>toast("কুপন কোড কপি হয়েছে:"+code+"");
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done).catch(()=>toast("কুপন কোড:"+code));
+  else toast("কুপন কোড:"+code);
 };
 
 /* ===== Course detail ===== */
@@ -1402,17 +1502,17 @@ function renderDetail(){
   const relHtml=related.length?related:DB.courses.filter(x=>!x.hidden&&x.id!==c.id).slice(0,3);
   const demoVid=c.video?videoEmbed(c.video):"";
   const curriculum=(c.modules||[]).map((m,mi)=>`
-    <div class="module ${mi===0?"open":""}"><button onclick="this.parentElement.classList.toggle('open')"><span>${esc(m.title)}</span><span>▾</span></button>
+    <div class="module ${mi===0?"open":""}"><button onclick="this.parentElement.classList.toggle('open')"><span>${esc(m.title)}</span><span></span></button>
     <div class="mbody">${(m.topics||[]).map(t=>`<div class="topic">${esc(t.title)}</div>${(t.lectures||[]).map(l=>{
       const open=l.free||enrolled;
-      return `<button class="lec ${open?"free":"locked"}" onclick="openLecture('${c.id}','${l.id}')"><span>${open?"▶️":"🔒"}</span><span>${esc(l.title)}</span><span class="lk">${l.free?"ফ্রি":(enrolled?"দেখুন":"লক করা")}</span></button>`;
+      return `<button class="lec ${open?"free":"locked"}" onclick="openLecture('${c.id}','${l.id}')"><span>${open?ic("play"):ic("lock")}</span><span>${esc(l.title)}</span><span class="lk">${l.free?"ফ্রি":(enrolled?"দেখুন":"লক করা")}</span></button>`;
     }).join("")}`).join("")}</div></div>`).join("")||`<div class="empty-note">কারিকুলাম শীঘ্রই যোগ হবে</div>`;
   const courseReviews=courseReviewsFor(c);
   $("#detailWrap").innerHTML=`
   <span class="badge badge-green">${esc(c.mode||"অনলাইন")}</span> ${catName(c.categoryId)?`<span class="badge badge-dark">${esc(catName(c.categoryId))}</span>`:""} ${d?`<span class="badge badge-red">${d}% OFF</span>`:""} 
   <h2 style="font-size:clamp(1.5rem,4vw,2.1rem);margin-top:10px;line-height:1.3">${esc(c.name)}</h2>
   <p style="color:var(--muted)">${esc(c.forWhom||"")}</p>
-  <p style="margin-top:6px">${ratingHtml(c)}${studentsHtml(c)} · 🎬 ${en2bn(lectureCount(c))}টি লেকচার</p>
+  <p style="margin-top:6px">${ratingHtml(c)}${studentsHtml(c)} ·  ${en2bn(lectureCount(c))}টি লেকচার</p>
   <div class="detail-grid" style="margin-top:20px">
     <div>
       <div style="border-radius:16px;overflow:hidden;box-shadow:var(--shadow)"><img src="${esc(c.img||"img/course-english.jpg")}" onerror="this.src='img/course-english.jpg'" alt="${esc(c.name)}" style="width:100%;height:280px;object-fit:cover"></div>
@@ -1426,22 +1526,22 @@ function renderDetail(){
       <div class="tabpane ${detailTab==="overview"?"on":""}">
         <p style="white-space:pre-line">${esc(c.desc||"")}</p>
         <h3 style="margin:16px 0 8px">এই কোর্সে যা থাকছে:</h3>
-        <ul class="feat" style="list-style:none">${(c.features||[]).map(f=>`<li style="padding:4px 0 4px 26px;position:relative"><span style="position:absolute;left:0;color:var(--green);font-weight:700">✓</span>${esc(f)}</li>`).join("")}</ul>
+        <ul class="feat" style="list-style:none">${(c.features||[]).map(f=>`<li style="padding:4px 0 4px 26px;position:relative"><span style="position:absolute;left:0;color:var(--green);font-weight:700">${ic('check')}</span>${esc(f)}</li>`).join("")}</ul>
         ${bundle.length?`<h3 style="margin:16px 0 8px">এই প্যাকেজে অন্তর্ভুক্ত কোর্সসমূহ:</h3>${bundle.map(b=>`<div class="aitem"><div class="row"><b>${esc(b.name)}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${taka(b.price)}</span></b><button class="mini edit" onclick="openDetail('${b.id}')">দেখুন</button></div></div>`).join("")}`:""}
         ${demoVid}
       </div>
       <div class="tabpane ${detailTab==="curriculum"?"on":""}">
         <h3 style="margin-bottom:12px">Course Curriculum</h3>
-        <p class="note">🔒 লক করা লেকচার শুধু ভর্তি হওয়া শিক্ষার্থীরা দেখতে পায়। ফ্রি লেখা ক্লাস সবাই দেখতে পারে।</p>
+        <p class="note"> লক করা লেকচার শুধু ভর্তি হওয়া শিক্ষার্থীরা দেখতে পায়। ফ্রি লেখা ক্লাস সবাই দেখতে পারে।</p>
         ${curriculum}
       </div>
       <div class="tabpane ${detailTab==="syllabus"?"on":""}">
         <h3 style="margin-bottom:12px">সিলেবাস</h3>
-        ${(c.syllabus&&c.syllabus.length)?`<div class="module open"><button onclick="this.parentElement.classList.toggle('open')"><span>${esc(c.name)} — সিলেবাস</span><span>▾</span></button><div class="mbody">${c.syllabus.map(s=>`<div class="topic">• ${esc(s)}</div>`).join("")}</div></div>`:'<div class="empty-note">সিলেবাস শীঘ্রই যোগ হবে</div>'}
+        ${(c.syllabus&&c.syllabus.length)?`<div class="module open"><button onclick="this.parentElement.classList.toggle('open')"><span>${esc(c.name)} — সিলেবাস</span><span>${ic('chevron-down')}</span></button><div class="mbody">${c.syllabus.map(s=>`<div class="topic">• ${esc(s)}</div>`).join("")}</div></div>`:'<div class="empty-note">সিলেবাস শীঘ্রই যোগ হবে</div>'}
         <h3 style="margin:20px 0 10px">সাপ্তাহিক ক্লাস রুটিন</h3>
         <div style="overflow-x:auto"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th></tr></thead><tbody>${(DB.schedule||[]).map(r=>`<tr><td>${esc(r.day)}</td><td>${esc(r.time)}</td><td>${esc(r.cls)}</td><td>${esc(r.topic)}</td></tr>`).join("")||'<tr><td colspan="4">রুটিন শীঘ্রই যোগ হবে</td></tr>'}</tbody></table></div>
         <h3 style="margin:20px 0 10px">এই কোর্সের নোট ও শিট</h3>
-        ${(DB.notes||[]).filter(n=>n.courseId===c.id).map(n=>`<div class="aitem"><div class="row"><b>📄 ${esc(n.title)} ${n.free?'<span class="badge badge-green">ফ্রি</span>':'<span class="badge badge-gold">প্রিমিয়াম</span>'}</b>${(n.free||enrolled)?(cleanUrl(n.url)?`<a class="mini edit" style="text-decoration:none" href="${esc(cleanUrl(n.url))}" target="_blank" rel="noopener">ডাউনলোড</a>`:`<button class="mini" disabled style="opacity:.6">শীঘ্রই যোগ হবে</button>`):`<button class="mini" onclick="buyCourse('${c.id}')">🔒 ভর্তি হোন</button>`}</div></div>`).join("")||'<p style="color:var(--muted)">এই কোর্সের শিট শীঘ্রই যোগ হবে</p>'}
+        ${(DB.notes||[]).filter(n=>n.courseId===c.id).map(n=>`<div class="aitem"><div class="row"><b>${ic('file-text')} ${esc(n.title)} ${n.free?'<span class="badge badge-green">ফ্রি</span>':'<span class="badge badge-gold">প্রিমিয়াম</span>'}</b>${(n.free||enrolled)?(cleanUrl(n.url)?`<a class="mini edit" style="text-decoration:none" href="${esc(cleanUrl(n.url))}" target="_blank" rel="noopener">ডাউনলোড</a>`:`<button class="mini" disabled style="opacity:.6">শীঘ্রই যোগ হবে</button>`):`<button class="mini" onclick="buyCourse('${c.id}')">${ic('lock')} ভর্তি হোন</button>`}</div></div>`).join("")||'<p style="color:var(--muted)">এই কোর্সের শিট শীঘ্রই যোগ হবে</p>'}
       </div>
       <div class="tabpane ${detailTab==="teacher"?"on":""}">
         <div class="panel"><h3>Mohammad Sakib Uddin</h3><p style="color:var(--red);font-weight:700">BA, ঢাকা বিশ্ববিদ্যালয়</p><p style="margin-top:8px">${esc(DB.settings.aboutText)}</p><button class="btn btn-outline btn-sm" style="margin-top:12px" onclick="go('about')">স্যার সম্পর্কে আরও</button></div>
@@ -1458,22 +1558,22 @@ function renderDetail(){
       ${c.offerText?`<p style="margin-top:10px"><span class="badge badge-gold">⏳ ${esc(c.offerText)}</span></p>`:""}
       ${c.couponCode?`<p style="margin-top:10px"><button class="coupon-btn" onclick="copyCoupon('${esc(c.couponCode)}')">কোড ${esc(c.couponCode)} — ${taka(c.couponDiscount||0)} ছাড়, কপি করুন</button></p>`:""}
       <ul style="list-style:none;margin:14px 0;font-size:.95rem">
-        <li>✓ লাইভ ক্লাস + রেকর্ডেড ক্লাস</li><li>✓ সাপ্তাহিক পরীক্ষা ও মডেল টেস্ট</li><li>✓ নোট ও লেকচার শিট</li><li>✓ প্রাইভেট গ্রুপে প্রশ্ন-উত্তর</li>
+        <li> লাইভ ক্লাস + রেকর্ডেড ক্লাস</li><li> সাপ্তাহিক পরীক্ষা ও মডেল টেস্ট</li><li> নোট ও লেকচার শিট</li><li> প্রাইভেট গ্রুপে প্রশ্ন-উত্তর</li>
       </ul>
-      ${enrolled?`<button class="btn btn-green btn-block" onclick="setDetailTab('curriculum')">✅ আপনি ভর্তি আছেন — ক্লাস দেখুন</button>`:(isFreeCourse(c)?`<button class="btn btn-green btn-block" onclick="go('freebook')">ফ্রি ক্লাসে যোগ দিন</button>`:`<button class="btn btn-red btn-block" onclick="buyCourse('${c.id}')">Purchase Now — কোর্সটি কিনুন</button>`)}
+      ${enrolled?`<button class="btn btn-green btn-block" onclick="setDetailTab('curriculum')">${ic('check-circle')} আপনি ভর্তি আছেন — ক্লাস দেখুন</button>`:(isFreeCourse(c)?`<button class="btn btn-green btn-block" onclick="go('freebook')">ফ্রি ক্লাসে যোগ দিন</button>`:`<button class="btn btn-red btn-block" onclick="buyCourse('${c.id}')">Purchase Now — কোর্সটি কিনুন</button>`)}
       ${DB.settings.enrollVideo?`<a class="btn btn-outline btn-block" style="margin-top:10px" href="${esc(DB.settings.enrollVideo)}" target="_blank" rel="noopener">ভর্তি হওয়ার নিয়ম (ভিডিও)</a>`:""}
-      <button class="btn btn-block" style="margin-top:10px;background:#FBF6EC" onclick="shareCourse('${c.id}')">🔗 বন্ধুদের সাথে শেয়ার করুন</button>
+      <button class="btn btn-block" style="margin-top:10px" onclick="shareCourse('${c.id}')"> বন্ধুদের সাথে শেয়ার করুন</button>
     </aside>
   </div>
   ${relHtml.length?`<h3 style="margin:36px 0 16px;font-size:1.3rem">আরও কোর্স দেখুন</h3><div class="course-grid">${relHtml.map(courseCard).join("")}</div>`:""}
-  <div class="sticky-buy"><div class="sb-price"><span style="color:var(--muted);font-size:.85rem">কোর্স ফি</span><br><b>${isFreeCourse(c)?"ফ্রি":taka(c.price)}</b> ${c.oldPrice?`<span class="old">${taka(c.oldPrice)}</span>`:""}</div>${enrolled?`<button class="btn btn-green" onclick="setDetailTab('curriculum')">✅ ক্লাস দেখুন</button>`:(isFreeCourse(c)?`<button class="btn btn-green" onclick="go('freebook')">ফ্রি ক্লাসে যোগ দিন</button>`:`<button class="btn btn-red" onclick="buyCourse('${c.id}')">কোর্সটি কিনুন</button>`)}</div>`;
+  <div class="sticky-buy"><div class="sb-price"><span style="color:var(--muted);font-size:.85rem">কোর্স ফি</span><br><b>${isFreeCourse(c)?"ফ্রি":taka(c.price)}</b> ${c.oldPrice?`<span class="old">${taka(c.oldPrice)}</span>`:""}</div>${enrolled?`<button class="btn btn-green" onclick="setDetailTab('curriculum')">${ic('check-circle')} ক্লাস দেখুন</button>`:(isFreeCourse(c)?`<button class="btn btn-green" onclick="go('freebook')">ফ্রি ক্লাসে যোগ দিন</button>`:`<button class="btn btn-red" onclick="buyCourse('${c.id}')">কোর্সটি কিনুন</button>`)}</div>`;
 }
 window.shareCourse=function(id){
   const c=DB.courses.find(x=>x.id===id); if(!c) return;
   const url=location.href.split("#")[0]+"#detail";
   const text=c.name+" — "+taka(c.price)+" | Mission ঢাবি";
   if(navigator.share){ navigator.share({title:c.name,text,url}).catch(()=>{}); }
-  else if(navigator.clipboard){ navigator.clipboard.writeText(text+" "+url).then(()=>toast("লিংক কপি হয়েছে ✅")); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text+""+url).then(()=>toast("লিংক কপি হয়েছে")); }
   else toast(url);
 };
 window.openLecture=function(courseId,lecId){
@@ -1481,13 +1581,13 @@ window.openLecture=function(courseId,lecId){
   let lec=null; (c.modules||[]).forEach(m=>(m.topics||[]).forEach(t=>(t.lectures||[]).forEach(l=>{ if(l.id===lecId) lec=l; })));
   if(!lec) return;
   if(!lec.free&&!isEnrolled(courseId)){
-    $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">🔒 প্রিমিয়াম লেকচার</h3><p style="color:var(--muted);margin-bottom:16px">এই লেকচারটি শুধু ভর্তি শিক্ষার্থীদের জন্য। কোর্সে ভর্তি হলে সব লেকচার খুলে যাবে।</p><button class="btn btn-red btn-block" onclick="closeModal('videoModal');buyCourse('${courseId}')">কোর্সে ভর্তি হোন</button>`;
+    $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${ic('lock')} প্রিমিয়াম লেকচার</h3><p style="color:var(--muted);margin-bottom:16px">এই লেকচারটি শুধু ভর্তি শিক্ষার্থীদের জন্য। কোর্সে ভর্তি হলে সব লেকচার খুলে যাবে।</p><button class="btn btn-red btn-block" onclick="closeModal('videoModal');buyCourse('${courseId}')">কোর্সে ভর্তি হোন</button>`;
     openModal("videoModal");
     return;
   }
   const vurl=cleanUrl(lec.url);
   if(!vurl){
-    $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${esc(lec.title)}</h3><div class="vplaceholder"><div style="font-size:2.4rem">🎬</div><p><b>ভিডিও শীঘ্রই যোগ হবে</b></p><p style="color:var(--muted)">স্যার শীঘ্রই এই ক্লাসের ভিডিও যোগ করবেন। আপডেট পেতে Facebook পেজটি ফলো করে রাখুন।</p></div>`;
+    $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${esc(lec.title)}</h3><div class="vplaceholder"><div style="font-size:2.4rem">${ic('video')}</div><p><b>ভিডিও শীঘ্রই যোগ হবে</b></p><p style="color:var(--muted)">স্যার শীঘ্রই এই ক্লাসের ভিডিও যোগ করবেন। আপডেট পেতে Facebook পেজটি ফলো করে রাখুন।</p></div>`;
     openModal("videoModal");
     return;
   }
@@ -1505,7 +1605,7 @@ window.buyCourse=function(id){
 function openCheckout(id){
   checkoutId=id; selectedPlan=0; selectedAddons=new Set();
   const c=DB.courses.find(x=>x.id===id); if(!c){ go("courses"); return; }
-  if(isEnrolled(id)){ toast("আপনি আগেই এই কোর্সে ভর্তি আছেন ✅"); openDetail(id); return; }
+  if(isEnrolled(id)){ toast("আপনি আগেই এই কোর্সে ভর্তি আছেন"); openDetail(id); return; }
   renderCheckout(); go("checkout");
 }
 function planPrice(c){ const pl=(c.plans&&c.plans[selectedPlan])||null; return pl?Number(pl.price||0):Number(c.price||0); }
@@ -1522,8 +1622,8 @@ function renderCheckout(){
   const s=DB.settings, total=checkoutTotal(c);
   const couponOk=appliedCoupon&&c.couponCode&&appliedCoupon.toUpperCase()===String(c.couponCode).toUpperCase();
   const payHtml=(s.payOn&&(s.bkash||s.nagad))
-    ? `<div class="demo-note" style="background:#E5F4EE;border-color:var(--green);color:#0B4A35">💳 <b>পেমেন্ট করুন:</b>${s.bkash?`<br>bKash: <b>${esc(s.bkash)}</b>`:""}${s.nagad?`<br>Nagad: <b>${esc(s.nagad)}</b>`:""}${s.cardNote?`<br>${esc(s.cardNote)}`:""}<br>টাকা পাঠিয়ে স্ক্রিনশট WhatsApp-এ পাঠান — তারপর ভর্তি নিশ্চিত হবে।</div>`
-    : `<div class="demo-note">💳 <b>পেমেন্টের জন্য WhatsApp করুন</b> — ভর্তি নিশ্চিত করলে স্যার WhatsApp-এ পেমেন্টের নম্বর পাঠিয়ে দেবেন। <a href="${waLink("আসসালামু আলাইকুম, আমি "+c.name+" কোর্সে ভর্তি হতে চাই। পেমেন্টের নম্বরটি পাঠাবেন?")}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">WhatsApp করুন →</a></div>`;
+    ? `<div class="demo-note" style="background:#E5F4EE;border-color:var(--green);color:#0B4A35">${ic('card')} <b>পেমেন্ট করুন:</b>${s.bkash?`<br>bKash: <b>${esc(s.bkash)}</b>`:""}${s.nagad?`<br>Nagad: <b>${esc(s.nagad)}</b>`:""}${s.cardNote?`<br>${esc(s.cardNote)}`:""}<br>টাকা পাঠিয়ে স্ক্রিনশট WhatsApp-এ পাঠান — তারপর ভর্তি নিশ্চিত হবে।</div>`
+    : `<div class="demo-note">${ic('card')} <b>পেমেন্টের জন্য WhatsApp করুন</b> — ভর্তি নিশ্চিত করলে স্যার WhatsApp-এ পেমেন্টের নম্বর পাঠিয়ে দেবেন। <a href="${waLink("আসসালামু আলাইকুম, আমি "+c.name+" কোর্সে ভর্তি হতে চাই। পেমেন্টের নম্বরটি পাঠাবেন?")}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">WhatsApp করুন →</a></div>`;
   $("#checkoutWrap").innerHTML=`
   <div class="panel">
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
@@ -1540,14 +1640,14 @@ function renderCheckout(){
     </div>
     ${c.couponCode?`<div class="fld" style="margin-top:16px"><label>কুপন কোড থাকলে লিখুন</label><div class="coupon-row"><input id="cpInput" placeholder="যেমন: ${esc(c.couponCode)}" value="${esc(appliedCoupon||"")}"><button class="btn btn-green btn-sm" type="button" onclick="applyCoupon()">প্রয়োগ করুন</button></div><p class="err" id="cpErr">এই কোডটি এই কোর্সের জন্য নয়</p></div>`:""}
     ${payHtml}
-    <button class="btn btn-red btn-block" onclick="confirmPurchase()">✅ ভর্তি নিশ্চিত করুন (${taka(total)})</button>
+    <button class="btn btn-red btn-block" onclick="confirmPurchase()"> ভর্তি নিশ্চিত করুন (${taka(total)})</button>
     <p style="text-align:center;color:var(--muted);font-size:.88rem;margin-top:10px">ভর্তি নিশ্চিত করলে আপনার তথ্য সরাসরি স্যারের WhatsApp-এ যাবে।</p>
   </div>`;
 }
 window.applyCoupon=function(){
   const c=DB.courses.find(x=>x.id===checkoutId); if(!c) return;
   const v=$("#cpInput").value.trim();
-  if(c.couponCode&&v.toUpperCase()===String(c.couponCode).toUpperCase()){ appliedCoupon=v; renderCheckout(); toast("কুপন লেগেছে — "+taka(c.couponDiscount||0)+" ছাড় ✅"); }
+  if(c.couponCode&&v.toUpperCase()===String(c.couponCode).toUpperCase()){ appliedCoupon=v; renderCheckout(); toast("কুপন লেগেছে —"+taka(c.couponDiscount||0)+" ছাড়"); }
   else { appliedCoupon=null; $("#cpErr").style.display="block"; }
 };
 window.confirmPurchase=function(){
@@ -1562,16 +1662,16 @@ window.confirmPurchase=function(){
   const lines=["আসসালামু আলাইকুম, আমি ভর্তি হতে চাই।","অর্ডার নম্বর: "+orderId,"নাম: "+sess.name,"মোবাইল: "+sess.mobile,"কোর্স: "+c.name+(planLabel?" — প্ল্যান: "+planLabel:"")+(addonLabels.length?" — অ্যাড-অন: "+addonLabels.join(", "):""),"মোট ফি: "+taka(total)+(appliedCoupon?" (কুপন: "+appliedCoupon+")":""),"— Mission ঢাবি ওয়েবসাইট থেকে"];
   $("#checkoutWrap").innerHTML=`
   <div class="panel" style="text-align:center">
-    <div style="font-size:3rem">🎉</div>
+    <div style="font-size:3rem"></div>
     <h3 style="margin-bottom:8px">ভর্তির আবেদন তৈরি হয়েছে!</h3>
     <p>অর্ডার নম্বর: <b>${esc(orderId)}</b><br>কোর্স: <b>${esc(c.name)}</b><br>মোট ফি: <b>${taka(total)}</b></p>
     <p style="color:var(--muted);margin:12px 0">এবার WhatsApp বাটনে চাপ দিয়ে মেসেজটি পাঠিয়ে দিন। পেমেন্টের স্ক্রিনশট পাঠালে স্যার ভর্তি নিশ্চিত করে প্রাইভেট গ্রুপে যোগ করবেন। আপনার কোর্সটি "আমার কোর্স"-এ যোগ হয়েছে।</p>
-    <a class="btn btn-green btn-block" href="${waLink(lines.join("\n"))}" target="_blank" rel="noopener">💬 WhatsApp-এ ভর্তির মেসেজ পাঠান</a>
-    <button class="btn btn-red btn-block" style="margin-top:10px" onclick="openDetail('${c.id}')">🎬 ক্লাস দেখা শুরু করুন</button>
+    <a class="btn btn-green btn-block" href="${waLink(lines.join("\n"))}" target="_blank" rel="noopener"> WhatsApp-এ ভর্তির মেসেজ পাঠান</a>
+    <button class="btn btn-red btn-block" style="margin-top:10px" onclick="openDetail('${c.id}')"> ক্লাস দেখা শুরু করুন</button>
     <button class="btn btn-outline btn-block" style="margin-top:10px" onclick="go('mycourses')">আমার কোর্স দেখুন</button>
   </div>`;
   renderPopular(); renderCategories();
-  toast("ভর্তি নিশ্চিত হয়েছে ✅");
+  toast("ভর্তি নিশ্চিত হয়েছে");
 };
 function renderMyCourses(){
   const sess=getSession();
@@ -1596,12 +1696,12 @@ function renderRoutineInto(bodyId,titleId){
 }
 function ytId(url){ const m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/); return m?m[1]:null; }
 function videoEmbed(url){
-  if(isFbPageRoot(url)) return `<div class="vwrap" style="border-radius:14px;overflow:hidden"><a class="vlink" href="${esc(url)}" target="_blank" rel="noopener"><span class="play">▶</span><span>Facebook পেজে দেখুন</span></a></div>`;
+  if(isFbPageRoot(url)) return `<div class="vwrap" style="border-radius:14px;overflow:hidden"><a class="vlink" href="${esc(url)}" target="_blank" rel="noopener"><span class="play">${ic('play')}</span><span>Facebook পেজে দেখুন</span></a></div>`;
   const u=cleanUrl(url);
-  if(!u) return `<div class="vplaceholder"><div style="font-size:2.2rem">🎬</div><p><b>ভিডিও শীঘ্রই যোগ হবে</b></p></div>`;
+  if(!u) return `<div class="vplaceholder"><div style="font-size:2.2rem">${ic('video')}</div><p><b>ভিডিও শীঘ্রই যোগ হবে</b></p></div>`;
   const id=ytId(u);
   if(id) return `<div class="vwrap" style="border-radius:14px;overflow:hidden"><iframe src="https://www.youtube.com/embed/${id}" allowfullscreen loading="lazy" title="ভিডিও"></iframe></div>`;
-  return `<div class="vwrap" style="border-radius:14px;overflow:hidden"><a class="vlink" href="${esc(u)}" target="_blank" rel="noopener"><span class="play">▶</span><span>ভিডিও দেখুন</span></a></div>`;
+  return `<div class="vwrap" style="border-radius:14px;overflow:hidden"><a class="vlink" href="${esc(u)}" target="_blank" rel="noopener"><span class="play">${ic('play')}</span><span>ভিডিও দেখুন</span></a></div>`;
 }
 function renderVideosInto(wrapId,gridId){
   const list=DB.videos||[];
@@ -1611,11 +1711,11 @@ function renderVideosInto(wrapId,gridId){
 function initials(n){ return String(n||"?").trim().charAt(0).toUpperCase(); }
 function renderResultsInto(resId,revId){
   const res=(DB.results||[]).filter(r=>!r.hidden);
-  document.getElementById(resId).innerHTML=res.length?res.map(r=>`<div class="rcard"><div class="ava">${esc(initials(r.name))}</div><b>${esc(r.name)}</b><span class="uni">${esc(r.uni||"")}</span><br><span>${esc(r.year||"")}</span></div>`).join(""):`<div class="empty-note" style="grid-column:1/-1">🎓 ঢাকা বিশ্ববিদ্যালয়ে চান্স পাওয়া শিক্ষার্থীদের তালিকা শীঘ্রই এখানে যোগ হবে।</div>`;
+  document.getElementById(resId).innerHTML=res.length?res.map(r=>`<div class="rcard"><div class="ava">${esc(initials(r.name))}</div><b>${esc(r.name)}</b><span class="uni">${esc(r.uni||"")}</span><br><span>${esc(r.year||"")}</span></div>`).join(""):`<div class="empty-note" style="grid-column:1/-1">${ic('graduation')} ঢাকা বিশ্ববিদ্যালয়ে চান্স পাওয়া শিক্ষার্থীদের তালিকা শীঘ্রই এখানে যোগ হবে।</div>`;
   const rev=(DB.reviews||[]).filter(r=>!r.hidden);
-  document.getElementById(revId).innerHTML=rev.map(r=>`<div class="review"><div class="stars">${starsHtml(r.stars||5)}</div><p>"${esc(r.text)}"</p><div class="who"><span class="ava">${esc(initials(r.name))}</span><span><b>${esc(r.name)}</b><span>${esc(r.meta||"")}</span></span></div></div>`).join("");
+  const revList=(revId==="reviewGridHome"&&rev.length>1)?rev.concat(rev):rev; const _rt=document.getElementById(revId); if(revId==="reviewGridHome") _rt.style.animationDuration=Math.max(24,rev.length*11)+"s"; _rt.innerHTML=revList.map(r=>`<div class="review"><div class="stars">${starsHtml(r.stars||5)}</div><p>"${esc(r.text)}"</p><div class="who"><span class="ava">${esc(initials(r.name))}</span><span><b>${esc(r.name)}</b><span>${esc(r.meta||"")}</span></span></div></div>`).join("");
 }
-function renderFaqs(){ $("#faqListHome").innerHTML=(DB.faqs||[]).map(f=>`<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">${esc(f.q)}<span class="arr">▾</span></button><div class="ans">${esc(f.a)}</div></div>`).join(""); }
+function renderFaqs(){ $("#faqListHome").innerHTML=(DB.faqs||[]).map(f=>`<div class="faq"><button onclick="this.parentElement.classList.toggle('open')">${esc(f.q)}<span class="arr">${ic('chevron-down')}</span></button><div class="ans">${esc(f.a)}</div></div>`).join(""); }
 window.showPolicy=function(kind){
   $$("#policyTabs button").forEach(b=>b.classList.toggle("on",b.dataset.pol===kind));
   const s=DB.settings;
@@ -1635,7 +1735,7 @@ function renderAll(){
 window.openPin=function(){ $("#pinErr").style.display="none"; $("#pinInput").value=""; openModal("pinModal"); setTimeout(()=>$("#pinInput").focus(),150); };
 let adminRole="super";
 const ROLE_TABS={super:["courses","categories","curriculum","schedule","videos","reviews","faqs","settings","notes","exams","orders","backup"],teacher:["courses","curriculum","schedule","videos","notes","exams"],support:["orders","reviews","faqs","backup"]};
-const ROLE_NAMES={super:"👑 Super Admin (স্যার)",teacher:"👨‍🏫 Teacher",support:"🎧 Support"};
+const ROLE_NAMES={super:" Super Admin (স্যার)",teacher:" Teacher",support:" Support"};
 window.checkPin=function(){
   if($("#pinInput").value===String(DB.settings.pin||"2026")){ adminRole=($("#roleSelect")&&$("#roleSelect").value)||"super"; try{localStorage.setItem("md_role",adminRole);}catch(e){} closeModal("pinModal"); openAdmin(); }
   else $("#pinErr").style.display="block";
@@ -1677,12 +1777,12 @@ window.saveCourse=function(){
       img:dataUrl||$("#cImg").value.trim()||(old?old.img:"")||"img/course-english.jpg",video:$("#cVideo").value.trim(),
       sample:$("#cSample").checked,hidden:$("#cHidden").checked,modules:old?old.modules:sampleModules(name)};
     if(editCourseId){ const i=DB.courses.findIndex(x=>x.id===editCourseId); DB.courses[i]=obj; } else DB.courses.push(obj);
-    save(); renderAll(); renderAdmin(); resetCourseForm(); toast("কোর্স সেভ হয়েছে ✅");
+    save(); renderAll(); renderAdmin(); resetCourseForm(); toast("কোর্স সেভ হয়েছে");
   });
 };
 window.editCourse=function(id){
   const c=DB.courses.find(x=>x.id===id); if(!c) return;
-  editCourseId=id; $("#courseFormTitle").textContent="✏️ কোর্স এডিট করুন";
+  editCourseId=id; $("#courseFormTitle").textContent=" কোর্স এডিট করুন";
   fillCatSelect("cCat",c.categoryId);
   $("#cName").value=c.name; $("#cFor").value=c.forWhom||""; $("#cPrice").value=c.price||""; $("#cOld").value=c.oldPrice||"";
   $("#cPer").value=c.per||""; $("#cMode").value=c.mode||"অনলাইন"; $("#cOffer").value=c.offerText||"";
@@ -1698,7 +1798,7 @@ window.editCourse=function(id){
 window.delCourse=function(id){ askConfirm("এই কোর্সটি মুছে ফেলবেন?",()=>{ DB.courses=DB.courses.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); toast("মুছে ফেলা হয়েছে"); }); };
 window.toggleCourse=function(id){ const c=DB.courses.find(x=>x.id===id); c.hidden=!c.hidden; save(); renderAll(); renderAdmin(); };
 window.resetCourseForm=function(){
-  editCourseId=null; $("#courseFormTitle").textContent="➕ নতুন কোর্স যোগ করুন";
+  editCourseId=null; $("#courseFormTitle").textContent=" নতুন কোর্স যোগ করুন";
   ["cName","cFor","cPrice","cOld","cPer","cOffer","cCoupon","cCouponAmt","cStudents","cRating","cRatingCount","cBundle","cFeat","cDesc","cImg","cVideo"].forEach(i=>$("#"+i).value="");
   $("#cImgFile").value=""; $("#cSample").checked=false; $("#cHidden").checked=false; $("#cMode").value="অনলাইন"; fillCatSelect("cCat");
 };
@@ -1707,14 +1807,14 @@ window.resetCourseForm=function(){
 let editCatId=null;
 window.saveCategory=function(){
   const name=$("#catName").value.trim(); if(!name){ toast("ক্যাটাগরির নাম দিন"); return; }
-  const obj={id:editCatId||uid(),name,icon:$("#catIcon").value.trim()||"📚",hidden:$("#catHidden").checked};
+  const obj={id:editCatId||uid(),name,icon:$("#catIcon").value.trim()||"book",hidden:$("#catHidden").checked};
   if(editCatId){ const i=DB.categories.findIndex(x=>x.id===editCatId); DB.categories[i]=obj; } else DB.categories.push(obj);
-  save(); renderAll(); renderAdmin(); resetCatForm(); toast("ক্যাটাগরি সেভ হয়েছে ✅");
+  save(); renderAll(); renderAdmin(); resetCatForm(); toast("ক্যাটাগরি সেভ হয়েছে");
 };
-window.editCategory=function(id){ const c=DB.categories.find(x=>x.id===id); if(!c) return; editCatId=id; $("#catFormTitle").textContent="✏️ ক্যাটাগরি এডিট করুন"; $("#catName").value=c.name; $("#catIcon").value=c.icon||""; $("#catHidden").checked=!!c.hidden; };
+window.editCategory=function(id){ const c=DB.categories.find(x=>x.id===id); if(!c) return; editCatId=id; $("#catFormTitle").textContent=" ক্যাটাগরি এডিট করুন"; $("#catName").value=c.name; $("#catIcon").value=c.icon||""; $("#catHidden").checked=!!c.hidden; };
 window.delCategory=function(id){ askConfirm("এই ক্যাটাগরি মুছে ফেলবেন? (কোর্সগুলো থাকবে)",()=>{ DB.categories=DB.categories.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); }); };
 window.toggleCategory=function(id){ const c=DB.categories.find(x=>x.id===id); c.hidden=!c.hidden; save(); renderAll(); renderAdmin(); };
-window.resetCatForm=function(){ editCatId=null; $("#catFormTitle").textContent="➕ নতুন ক্যাটাগরি যোগ করুন"; $("#catName").value=""; $("#catIcon").value=""; $("#catHidden").checked=false; };
+window.resetCatForm=function(){ editCatId=null; $("#catFormTitle").textContent=" নতুন ক্যাটাগরি যোগ করুন"; $("#catName").value=""; $("#catIcon").value=""; $("#catHidden").checked=false; };
 
 /* ===== Admin: curriculum ===== */
 function curCourseObj(){ return DB.courses.find(x=>x.id===$("#curCourse").value); }
@@ -1731,22 +1831,22 @@ window.renderCurriculumAdmin=function(){
       <button class="mini del" onclick="delModule(${mi})">মডিউল মুছুন</button></div>
       ${(m.topics||[]).map((t,ti)=>`<div style="margin:10px 0 0 10px;border-left:3px solid var(--line);padding-left:12px">
         <div class="row"><b style="font-size:.95rem">টপিক: ${esc(t.title)}</b><button class="mini del" onclick="delTopic(${mi},${ti})">টপিক মুছুন</button></div>
-        ${(t.lectures||[]).map((l,li)=>`<div class="row" style="margin-top:6px;font-size:.92rem"><span style="flex:1;min-width:180px">${l.free?"▶️":"🔒"} ${esc(l.title)} ${l.free?'<span class="badge badge-green">ফ্রি</span>':""}<br><span style="color:var(--muted);font-size:.8rem;word-break:break-all">${esc(l.url||"(লিংক নেই)")}</span></span><button class="mini del" onclick="delLecture(${mi},${ti},${li})">মুছুন</button></div>`).join("")}
+        ${(t.lectures||[]).map((l,li)=>`<div class="row" style="margin-top:6px;font-size:.92rem"><span style="flex:1;min-width:180px">${l.free?ic("play"):ic("lock")} ${esc(l.title)} ${l.free?'<span class="badge badge-green">ফ্রি</span>':""}<br><span style="color:var(--muted);font-size:.8rem;word-break:break-all">${esc(l.url||"(লিংক নেই)")}</span></span><button class="mini del" onclick="delLecture(${mi},${ti},${li})">মুছুন</button></div>`).join("")}
         <div class="aform" style="margin-top:8px">
           <div><label>নতুন লেকচারের নাম</label><input id="lecT-${mi}-${ti}" placeholder="Lecture 05 — ..."></div>
           <div><label>ভিডিও লিংক (YouTube/Facebook)</label><input id="lecU-${mi}-${ti}" placeholder="https://..."></div>
           <label class="chk"><input type="checkbox" id="lecF-${mi}-${ti}"> ফ্রি (সবাই দেখতে পাবে)</label>
-          <div><button class="btn btn-green btn-sm" onclick="addLecture(${mi},${ti})">➕ লেকচার যোগ</button></div>
+          <div><button class="btn btn-green btn-sm" onclick="addLecture(${mi},${ti})"> লেকচার যোগ</button></div>
         </div></div>`).join("")}
-      <div class="aform" style="margin-top:10px"><div><label>নতুন টপিকের নাম</label><input id="topT-${mi}" placeholder="যেমন: Grammar Basics"></div><div style="align-self:end"><button class="btn btn-green btn-sm" onclick="addTopic(${mi})">➕ টপিক যোগ</button></div></div>
+      <div class="aform" style="margin-top:10px"><div><label>নতুন টপিকের নাম</label><input id="topT-${mi}" placeholder="যেমন: Grammar Basics"></div><div style="align-self:end"><button class="btn btn-green btn-sm" onclick="addTopic(${mi})"> টপিক যোগ</button></div></div>
     </div>`).join("")+`
-    <div class="aform" style="margin-top:6px"><div><label>নতুন মডিউলের নাম</label><input id="modT" placeholder="যেমন: Demo Class (ফ্রি) / মূল ক্লাস"></div><div style="align-self:end"><button class="btn btn-red btn-sm" onclick="addModule()">➕ মডিউল যোগ করুন</button></div></div>`;
+    <div class="aform" style="margin-top:6px"><div><label>নতুন মডিউলের নাম</label><input id="modT" placeholder="যেমন: Demo Class (ফ্রি) / মূল ক্লাস"></div><div style="align-self:end"><button class="btn btn-red btn-sm" onclick="addModule()">${ic('plus')} মডিউল যোগ করুন</button></div></div>`;
 };
-window.addModule=function(){ const c=curCourseObj(); const t=$("#modT").value.trim(); if(!c||!t){ toast("মডিউলের নাম দিন"); return; } c.modules.push({id:uid(),title:t,topics:[]}); save(); renderAll(); renderCurriculumAdmin(); toast("মডিউল যোগ হয়েছে ✅"); };
+window.addModule=function(){ const c=curCourseObj(); const t=$("#modT").value.trim(); if(!c||!t){ toast("মডিউলের নাম দিন"); return; } c.modules.push({id:uid(),title:t,topics:[]}); save(); renderAll(); renderCurriculumAdmin(); toast("মডিউল যোগ হয়েছে"); };
 window.delModule=function(mi){ askConfirm("মডিউলটি মুছে ফেলবেন?",()=>{ const c=curCourseObj(); c.modules.splice(mi,1); save(); renderAll(); renderCurriculumAdmin(); }); };
-window.addTopic=function(mi){ const c=curCourseObj(); const t=$("#topT-"+mi).value.trim(); if(!c||!t){ toast("টপিকের নাম দিন"); return; } c.modules[mi].topics.push({id:uid(),title:t,lectures:[]}); save(); renderAll(); renderCurriculumAdmin(); toast("টপিক যোগ হয়েছে ✅"); };
+window.addTopic=function(mi){ const c=curCourseObj(); const t=$("#topT-"+mi).value.trim(); if(!c||!t){ toast("টপিকের নাম দিন"); return; } c.modules[mi].topics.push({id:uid(),title:t,lectures:[]}); save(); renderAll(); renderCurriculumAdmin(); toast("টপিক যোগ হয়েছে"); };
 window.delTopic=function(mi,ti){ askConfirm("টপিকটি মুছে ফেলবেন?",()=>{ const c=curCourseObj(); c.modules[mi].topics.splice(ti,1); save(); renderAll(); renderCurriculumAdmin(); }); };
-window.addLecture=function(mi,ti){ const c=curCourseObj(); const t=$("#lecT-"+mi+"-"+ti).value.trim(); if(!c||!t){ toast("লেকচারের নাম দিন"); return; } c.modules[mi].topics[ti].lectures.push({id:uid(),title:t,url:$("#lecU-"+mi+"-"+ti).value.trim(),free:$("#lecF-"+mi+"-"+ti).checked}); save(); renderAll(); renderCurriculumAdmin(); toast("লেকচার যোগ হয়েছে ✅"); };
+window.addLecture=function(mi,ti){ const c=curCourseObj(); const t=$("#lecT-"+mi+"-"+ti).value.trim(); if(!c||!t){ toast("লেকচারের নাম দিন"); return; } c.modules[mi].topics[ti].lectures.push({id:uid(),title:t,url:$("#lecU-"+mi+"-"+ti).value.trim(),free:$("#lecF-"+mi+"-"+ti).checked}); save(); renderAll(); renderCurriculumAdmin(); toast("লেকচার যোগ হয়েছে"); };
 window.delLecture=function(mi,ti,li){ askConfirm("লেকচারটি মুছে ফেলবেন?",()=>{ const c=curCourseObj(); c.modules[mi].topics[ti].lectures.splice(li,1); save(); renderAll(); renderCurriculumAdmin(); }); };
 
 /* ===== Admin: schedule ===== */
@@ -1755,11 +1855,11 @@ window.saveSched=function(){
   const obj={id:editSchedId||uid(),day:$("#sDay").value,time:$("#sTime").value.trim(),cls:$("#sClass").value.trim(),topic:$("#sTopic").value.trim(),join:$("#sJoin").value.trim()};
   if(!obj.cls){ toast("ক্লাসের নাম দিন"); return; }
   if(editSchedId){ const i=DB.schedule.findIndex(x=>x.id===editSchedId); DB.schedule[i]=obj; } else DB.schedule.push(obj);
-  save(); renderAll(); renderAdmin(); resetSchedForm(); toast("রুটিন সেভ হয়েছে ✅");
+  save(); renderAll(); renderAdmin(); resetSchedForm(); toast("রুটিন সেভ হয়েছে");
 };
-window.editSched=function(id){ const r=DB.schedule.find(x=>x.id===id); if(!r) return; editSchedId=id; $("#schedFormTitle").textContent="✏️ রুটিন এডিট করুন"; $("#sDay").value=r.day; $("#sTime").value=r.time; $("#sClass").value=r.cls; $("#sTopic").value=r.topic; $("#sJoin").value=r.join||""; };
+window.editSched=function(id){ const r=DB.schedule.find(x=>x.id===id); if(!r) return; editSchedId=id; $("#schedFormTitle").textContent=" রুটিন এডিট করুন"; $("#sDay").value=r.day; $("#sTime").value=r.time; $("#sClass").value=r.cls; $("#sTopic").value=r.topic; $("#sJoin").value=r.join||""; };
 window.delSched=function(id){ askConfirm("মুছে ফেলবেন?",()=>{ DB.schedule=DB.schedule.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); }); };
-window.resetSchedForm=function(){ editSchedId=null; $("#schedFormTitle").textContent="➕ রুটিনে ক্লাস যোগ করুন"; ["sTime","sClass","sTopic","sJoin"].forEach(i=>$("#"+i).value=""); };
+window.resetSchedForm=function(){ editSchedId=null; $("#schedFormTitle").textContent=" রুটিনে ক্লাস যোগ করুন"; ["sTime","sClass","sTopic","sJoin"].forEach(i=>$("#"+i).value=""); };
 
 /* ===== Admin: videos ===== */
 let editVidId=null;
@@ -1768,11 +1868,11 @@ window.saveVideo=function(){
   if(!title||!url){ toast("শিরোনাম ও লিংক দিন"); return; }
   const obj={id:editVidId||uid(),title,url};
   if(editVidId){ const i=DB.videos.findIndex(x=>x.id===editVidId); DB.videos[i]=obj; } else DB.videos.push(obj);
-  save(); renderAll(); renderAdmin(); resetVidForm(); toast("ভিডিও সেভ হয়েছে ✅");
+  save(); renderAll(); renderAdmin(); resetVidForm(); toast("ভিডিও সেভ হয়েছে");
 };
-window.editVideo=function(id){ const v=DB.videos.find(x=>x.id===id); if(!v) return; editVidId=id; $("#vidFormTitle").textContent="✏️ ভিডিও এডিট করুন"; $("#vTitle").value=v.title; $("#vUrl").value=v.url; };
+window.editVideo=function(id){ const v=DB.videos.find(x=>x.id===id); if(!v) return; editVidId=id; $("#vidFormTitle").textContent=" ভিডিও এডিট করুন"; $("#vTitle").value=v.title; $("#vUrl").value=v.url; };
 window.delVideo=function(id){ askConfirm("মুছে ফেলবেন?",()=>{ DB.videos=DB.videos.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); }); };
-window.resetVidForm=function(){ editVidId=null; $("#vidFormTitle").textContent="➕ ফ্রি ক্লাসের ভিডিও যোগ করুন"; $("#vTitle").value=""; $("#vUrl").value=""; };
+window.resetVidForm=function(){ editVidId=null; $("#vidFormTitle").textContent=" ফ্রি ক্লাসের ভিডিও যোগ করুন"; $("#vTitle").value=""; $("#vUrl").value=""; };
 
 /* ===== Admin: reviews & results ===== */
 let editRevId=null, editResId=null;
@@ -1781,22 +1881,22 @@ window.saveReview=function(){
   if(!name||!text){ toast("নাম ও মতামত দিন"); return; }
   const obj={id:editRevId||uid(),name,meta:$("#rMeta").value.trim(),stars:Number($("#rStars").value),text,courseId:($("#rCourse")?$("#rCourse").value:""),sample:$("#rSample").checked,hidden:false};
   if(editRevId){ const i=DB.reviews.findIndex(x=>x.id===editRevId); obj.hidden=DB.reviews[i].hidden; DB.reviews[i]=obj; } else DB.reviews.push(obj);
-  save(); renderAll(); renderAdmin(); resetRevForm(); toast("মতামত সেভ হয়েছে ✅");
+  save(); renderAll(); renderAdmin(); resetRevForm(); toast("মতামত সেভ হয়েছে");
 };
-window.editReview=function(id){ const r=DB.reviews.find(x=>x.id===id); if(!r) return; editRevId=id; $("#revFormTitle").textContent="✏️ মতামত এডিট করুন"; $("#rName").value=r.name; $("#rMeta").value=r.meta||""; $("#rStars").value=r.stars||5; $("#rText").value=r.text; $("#rSample").checked=!!r.sample; fillCourseSelect("rCourse",r.courseId||""); };
+window.editReview=function(id){ const r=DB.reviews.find(x=>x.id===id); if(!r) return; editRevId=id; $("#revFormTitle").textContent=" মতামত এডিট করুন"; $("#rName").value=r.name; $("#rMeta").value=r.meta||""; $("#rStars").value=r.stars||5; $("#rText").value=r.text; $("#rSample").checked=!!r.sample; fillCourseSelect("rCourse",r.courseId||""); };
 window.delReview=function(id){ askConfirm("মুছে ফেলবেন?",()=>{ DB.reviews=DB.reviews.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); }); };
 window.toggleReview=function(id){ const r=DB.reviews.find(x=>x.id===id); r.hidden=!r.hidden; save(); renderAll(); renderAdmin(); };
-window.resetRevForm=function(){ editRevId=null; $("#revFormTitle").textContent="➕ শিক্ষার্থীর মতামত যোগ করুন"; ["rName","rMeta","rText"].forEach(i=>$("#"+i).value=""); $("#rStars").value="5"; $("#rSample").checked=false; };
+window.resetRevForm=function(){ editRevId=null; $("#revFormTitle").textContent=" শিক্ষার্থীর মতামত যোগ করুন"; ["rName","rMeta","rText"].forEach(i=>$("#"+i).value=""); $("#rStars").value="5"; $("#rSample").checked=false; };
 window.saveResult=function(){
   const name=$("#resName").value.trim(); if(!name){ toast("শিক্ষার্থীর নাম দিন"); return; }
   const obj={id:editResId||uid(),name,uni:$("#resUni").value.trim(),year:$("#resYear").value.trim(),sample:$("#resSample").checked,hidden:false};
   if(editResId){ const i=DB.results.findIndex(x=>x.id===editResId); obj.hidden=DB.results[i].hidden; DB.results[i]=obj; } else DB.results.push(obj);
-  save(); renderAll(); renderAdmin(); resetResForm(); toast("রেজাল্ট সেভ হয়েছে ✅");
+  save(); renderAll(); renderAdmin(); resetResForm(); toast("রেজাল্ট সেভ হয়েছে");
 };
-window.editResult=function(id){ const r=DB.results.find(x=>x.id===id); if(!r) return; editResId=id; $("#resFormTitle").textContent="✏️ রেজাল্ট এডিট করুন"; $("#resName").value=r.name; $("#resUni").value=r.uni||""; $("#resYear").value=r.year||""; $("#resSample").checked=!!r.sample; };
+window.editResult=function(id){ const r=DB.results.find(x=>x.id===id); if(!r) return; editResId=id; $("#resFormTitle").textContent=" রেজাল্ট এডিট করুন"; $("#resName").value=r.name; $("#resUni").value=r.uni||""; $("#resYear").value=r.year||""; $("#resSample").checked=!!r.sample; };
 window.delResult=function(id){ askConfirm("মুছে ফেলবেন?",()=>{ DB.results=DB.results.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); }); };
 window.toggleResult=function(id){ const r=DB.results.find(x=>x.id===id); r.hidden=!r.hidden; save(); renderAll(); renderAdmin(); };
-window.resetResForm=function(){ editResId=null; $("#resFormTitle").textContent="🎓 চান্স পাওয়া শিক্ষার্থী যোগ করুন"; ["resName","resUni","resYear"].forEach(i=>$("#"+i).value=""); $("#resSample").checked=false; };
+window.resetResForm=function(){ editResId=null; $("#resFormTitle").textContent=" চান্স পাওয়া শিক্ষার্থী যোগ করুন"; ["resName","resUni","resYear"].forEach(i=>$("#"+i).value=""); $("#resSample").checked=false; };
 
 /* ===== Admin: faqs ===== */
 let editFaqId=null;
@@ -1805,11 +1905,11 @@ window.saveFaq=function(){
   if(!q||!a){ toast("প্রশ্ন ও উত্তর দিন"); return; }
   const obj={id:editFaqId||uid(),q,a};
   if(editFaqId){ const i=DB.faqs.findIndex(x=>x.id===editFaqId); DB.faqs[i]=obj; } else DB.faqs.push(obj);
-  save(); renderAll(); renderAdmin(); resetFaqForm(); toast("প্রশ্ন সেভ হয়েছে ✅");
+  save(); renderAll(); renderAdmin(); resetFaqForm(); toast("প্রশ্ন সেভ হয়েছে");
 };
-window.editFaq=function(id){ const f=DB.faqs.find(x=>x.id===id); if(!f) return; editFaqId=id; $("#faqFormTitle").textContent="✏️ প্রশ্ন এডিট করুন"; $("#fqQ").value=f.q; $("#fqA").value=f.a; };
+window.editFaq=function(id){ const f=DB.faqs.find(x=>x.id===id); if(!f) return; editFaqId=id; $("#faqFormTitle").textContent=" প্রশ্ন এডিট করুন"; $("#fqQ").value=f.q; $("#fqA").value=f.a; };
 window.delFaq=function(id){ askConfirm("মুছে ফেলবেন?",()=>{ DB.faqs=DB.faqs.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); }); };
-window.resetFaqForm=function(){ editFaqId=null; $("#faqFormTitle").textContent="➕ নতুন প্রশ্ন যোগ করুন"; $("#fqQ").value=""; $("#fqA").value=""; };
+window.resetFaqForm=function(){ editFaqId=null; $("#faqFormTitle").textContent=" নতুন প্রশ্ন যোগ করুন"; $("#fqQ").value=""; $("#fqA").value=""; };
 
 /* ===== Admin: settings ===== */
 function fillSettings(){
@@ -1838,7 +1938,7 @@ window.saveSettings=function(){
   s.stats=$("#stStats").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const p=l.split("|"); return {v:(p[0]||"").trim(),l:(p[1]||"").trim()}; });
   s.privacy=$("#stPrivacy").value.trim(); s.terms=$("#stTerms").value.trim(); s.refund=$("#stRefund").value.trim();
   const np=$("#stPin").value.trim(); if(np) s.pin=np;
-  save(); renderAll(); toast("সেটিংস সেভ হয়েছে ✅");
+  save(); renderAll(); toast("সেটিংস সেভ হয়েছে");
 };
 
 
@@ -1846,7 +1946,7 @@ window.saveSettings=function(){
 function noteCard(n){
   const c=DB.courses.find(x=>x.id===n.courseId);
   const can=n.free||(n.courseId&&isEnrolled(n.courseId));
-  return `<div class="dl-card"><span class="badge ${n.free?"badge-green":"badge-gold"}">${n.free?"ফ্রি":"প্রিমিয়াম"}</span><h3 style="margin:10px 0 6px">📄 ${esc(n.title)}</h3><p style="color:var(--muted)">${c?esc(c.name):""}</p>${can?(cleanUrl(n.url)?`<a class="btn btn-green btn-sm" style="margin-top:12px" href="${esc(cleanUrl(n.url))}" target="_blank" rel="noopener">⬇️ ডাউনলোড করুন</a>`:`<button class="btn btn-outline btn-sm" style="margin-top:12px" disabled>শীঘ্রই যোগ হবে</button>`):`<button class="btn btn-red btn-sm" style="margin-top:12px" onclick="buyCourse('${esc(n.courseId||"")}')">🔒 ভর্তি হলে পাবেন</button>`}</div>`;
+  return `<div class="dl-card"><span class="badge ${n.free?"badge-green":"badge-gold"}">${n.free?"ফ্রি":"প্রিমিয়াম"}</span><h3 style="margin:10px 0 6px">${ic('file-text')} ${esc(n.title)}</h3><p style="color:var(--muted)">${c?esc(c.name):""}</p>${can?(cleanUrl(n.url)?`<a class="btn btn-green btn-sm" style="margin-top:12px" href="${esc(cleanUrl(n.url))}" target="_blank" rel="noopener">${ic('download')} ডাউনলোড করুন</a>`:`<button class="btn btn-outline btn-sm" style="margin-top:12px" disabled>শীঘ্রই যোগ হবে</button>`):`<button class="btn btn-red btn-sm" style="margin-top:12px" onclick="buyCourse('${esc(n.courseId||"")}')">${ic('lock')} ভর্তি হলে পাবেন</button>`}</div>`;
 }
 function renderNotes(){
   const list=DB.notes||[];
@@ -1856,14 +1956,14 @@ function renderNotes(){
 function renderExams(){
   const g=$("#examGrid"); if(!g) return;
   const list=DB.exams||[];
-  g.innerHTML=list.length?list.map(e=>`<div class="exam-card"><span class="badge badge-red">মডেল টেস্ট</span><h3 style="margin:10px 0 6px">${esc(e.title)}</h3><p style="font-weight:700;color:var(--green)">🗓️ ${esc(e.when||"")}</p><p style="color:var(--muted);margin-top:6px">${esc(e.desc||"")}</p></div>`).join(""):'<div class="empty-note" style="grid-column:1/-1">পরীক্ষার সময়সূচি শীঘ্রই যোগ হবে</div>';
+  g.innerHTML=list.length?list.map(e=>`<div class="exam-card"><span class="badge badge-red">মডেল টেস্ট</span><h3 style="margin:10px 0 6px">${esc(e.title)}</h3><p style="font-weight:700;color:var(--green)">${ic('calendar')} ${esc(e.when||"")}</p><p style="color:var(--muted);margin-top:6px">${esc(e.desc||"")}</p></div>`).join(""):'<div class="empty-note" style="grid-column:1/-1">পরীক্ষার সময়সূচি শীঘ্রই যোগ হবে</div>';
 }
 let quizState={i:0,score:0,done:false};
 function renderQuiz(){
   const w=$("#quizWrap"); if(!w) return;
   const qs=DB.quiz||[];
   if(!qs.length){ w.innerHTML='<p style="color:var(--muted)">প্র্যাকটিস প্রশ্ন শীঘ্রই যোগ হবে</p>'; return; }
-  if(quizState.done){ w.innerHTML=`<div style="text-align:center"><div style="font-size:2.4rem">🎉</div><h3>আপনার স্কোর: ${en2bn(quizState.score)} / ${en2bn(qs.length)}</h3><p style="color:var(--muted);margin:8px 0">আরও প্র্যাকটিস ও মডেল টেস্টের জন্য ব্যাচে ভর্তি হোন।</p><button class="btn btn-outline btn-sm" onclick="restartQuiz()">আবার চেষ্টা করুন</button> <button class="btn btn-red btn-sm" onclick="go('courses')">কোর্স দেখুন</button></div>`; return; }
+  if(quizState.done){ w.innerHTML=`<div style="text-align:center"><div style="font-size:2.4rem">${ic('award')}</div><h3>আপনার স্কোর: ${en2bn(quizState.score)} / ${en2bn(qs.length)}</h3><p style="color:var(--muted);margin:8px 0">আরও প্র্যাকটিস ও মডেল টেস্টের জন্য ব্যাচে ভর্তি হোন।</p><button class="btn btn-outline btn-sm" onclick="restartQuiz()">আবার চেষ্টা করুন</button> <button class="btn btn-red btn-sm" onclick="go('courses')">কোর্স দেখুন</button></div>`; return; }
   const q=qs[quizState.i];
   w.innerHTML=`<p style="font-weight:700">প্রশ্ন ${en2bn(quizState.i+1)} / ${en2bn(qs.length)} · স্কোর: ${en2bn(quizState.score)}</p><h3 style="margin:10px 0">${esc(q.q)}</h3>${q.opts.map((o,oi)=>`<button class="quiz-opt" onclick="answerQuiz(${oi},this)">${esc(o)}</button>`).join("")}<p id="quizWhy" style="margin-top:10px;color:var(--muted)"></p>`;
 }
@@ -1879,7 +1979,7 @@ function renderFreeBook(){
   const sel=$("#fbCourse"); if(!sel) return;
   sel.innerHTML=DB.courses.filter(c=>!c.hidden).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
   const list=$("#fbList");
-  list.innerHTML=(DB.freeClasses||[]).map(fc=>`<label class="free-chk"><input type="checkbox" class="fbChk" value="${fc.id}" onchange="limitFreeChk(this)"><span><b>${esc(fc.title)}</b><br><span style="color:var(--muted)">🗓️ ${esc(fc.when||"")}</span></span></label>`).join("")||'<p style="color:var(--muted)">আসন্ন ফ্রি ক্লাস শীঘ্রই যোগ হবে</p>';
+  list.innerHTML=(DB.freeClasses||[]).map(fc=>`<label class="free-chk"><input type="checkbox" class="fbChk" value="${fc.id}" onchange="limitFreeChk(this)"><span><b>${esc(fc.title)}</b><br><span style="color:var(--muted)">${ic('calendar')} ${esc(fc.when||"")}</span></span></label>`).join("")||'<p style="color:var(--muted)">আসন্ন ফ্রি ক্লাস শীঘ্রই যোগ হবে</p>';
 }
 window.limitFreeChk=function(el){ const checked=[...document.querySelectorAll(".fbChk:checked")]; if(checked.length>3){ el.checked=false; toast("সর্বোচ্চ ৩টি ক্লাস বেছে নিতে পারবেন"); } };
 window.submitFreeBook=function(){
@@ -1893,31 +1993,31 @@ window.submitFreeBook=function(){
   const names=picked.map(id=>{ const f=(DB.freeClasses||[]).find(x=>x.id===id); return f?(f.title+" ("+(f.when||"")+")"):id; });
   const lines=["আসসালামু আলাইকুম, আমি ফ্রি লাইভ ক্লাস বুক করতে চাই।","নাম: "+($("#fbName").value.trim()||"—"),"মোবাইল: "+mob,"ব্যাচ: "+(course?course.name:""),"ক্লাস: "+names.join(" | "),"— Mission ঢাবি ওয়েবসাইট থেকে"];
   window.open(waLink(lines.join("\n")),"_blank");
-  toast("WhatsApp খুলছে — মেসেজটি পাঠিয়ে দিন ✅");
+  toast("WhatsApp খুলছে — মেসেজটি পাঠিয়ে দিন");
 };
 window.verifyCert=function(){
   const v=$("#certInput").value.trim(); const box=$("#certResult");
   if(!v){ box.innerHTML='<div class="demo-note">অর্ডার নম্বর বা মোবাইল নম্বর লিখুন।</div>'; return; }
   const buys=getPurchases();
   const found=buys.find(b=>b.orderId===v||String(b.mobile)===v.replace(/\D/g,"").slice(-11)||String(b.mobile).endsWith(v.replace(/\D/g,"")));
-  if(found){ box.innerHTML=`<div class="panel" style="background:#E5F4EE;border-color:var(--green)"><h3>✅ সার্টিফিকেট যাচাই সফল</h3><p>শিক্ষার্থী: <b>${esc(found.name)}</b><br>কোর্স: <b>${esc(found.courseName)}</b><br>অর্ডার নম্বর: <b>${esc(found.orderId)}</b></p><p style="color:var(--muted);font-size:.88rem">সার্টিফিকেট সংক্রান্ত যেকোনো প্রয়োজনে WhatsApp-এ যোগাযোগ করুন।</p></div>`; }
+  if(found){ box.innerHTML=`<div class="panel" style="background:#E5F4EE;border-color:var(--green)"><h3>${ic('check-circle')} সার্টিফিকেট যাচাই সফল</h3><p>শিক্ষার্থী: <b>${esc(found.name)}</b><br>কোর্স: <b>${esc(found.courseName)}</b><br>অর্ডার নম্বর: <b>${esc(found.orderId)}</b></p><p style="color:var(--muted);font-size:.88rem">সার্টিফিকেট সংক্রান্ত যেকোনো প্রয়োজনে WhatsApp-এ যোগাযোগ করুন।</p></div>`; }
   else { box.innerHTML='<div class="demo-note">এই নম্বরে কোনো রেকর্ড পাওয়া যায়নি। ভর্তির অর্ডার নম্বরটি আবার দেখে লিখুন, অথবা WhatsApp-এ স্যারকে জিজ্ঞেস করুন।</div>'; }
 };
 /* ===== Admin: notes / exams / free classes ===== */
 let editNoteId=null, editExamId=null, editFcId=null;
 function fillCourseSelect(selId,val){ const sel=$("#"+selId); if(!sel) return; sel.innerHTML=DB.courses.map(c=>`<option value="${c.id}" ${c.id===val?"selected":""}>${esc(c.name)}</option>`).join(""); }
-window.saveNote=function(){ const title=$("#nTitle").value.trim(); if(!title){ toast("শিরোনাম দিন"); return; } const obj={id:editNoteId||uid(),title,url:$("#nUrl").value.trim(),courseId:$("#nCourse").value,free:$("#nFree").checked}; if(editNoteId){ const i=DB.notes.findIndex(x=>x.id===editNoteId); DB.notes[i]=obj; } else DB.notes.push(obj); save(); renderAll(); renderAdmin(); resetNoteForm(); toast("নোট সেভ হয়েছে ✅"); };
-window.editNote=function(id){ const n=DB.notes.find(x=>x.id===id); if(!n) return; editNoteId=id; $("#noteFormTitle").textContent="✏️ নোট এডিট করুন"; $("#nTitle").value=n.title; $("#nUrl").value=n.url||""; fillCourseSelect("nCourse",n.courseId); $("#nFree").checked=!!n.free; };
+window.saveNote=function(){ const title=$("#nTitle").value.trim(); if(!title){ toast("শিরোনাম দিন"); return; } const obj={id:editNoteId||uid(),title,url:$("#nUrl").value.trim(),courseId:$("#nCourse").value,free:$("#nFree").checked}; if(editNoteId){ const i=DB.notes.findIndex(x=>x.id===editNoteId); DB.notes[i]=obj; } else DB.notes.push(obj); save(); renderAll(); renderAdmin(); resetNoteForm(); toast("নোট সেভ হয়েছে"); };
+window.editNote=function(id){ const n=DB.notes.find(x=>x.id===id); if(!n) return; editNoteId=id; $("#noteFormTitle").textContent=" নোট এডিট করুন"; $("#nTitle").value=n.title; $("#nUrl").value=n.url||""; fillCourseSelect("nCourse",n.courseId); $("#nFree").checked=!!n.free; };
 window.delNote=function(id){ askConfirm("মুছে ফেলবেন?",()=>{ DB.notes=DB.notes.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); }); };
-window.resetNoteForm=function(){ editNoteId=null; $("#noteFormTitle").textContent="➕ নোট / লেকচার শিট যোগ করুন"; $("#nTitle").value=""; $("#nUrl").value=""; $("#nFree").checked=false; };
-window.saveExam=function(){ const title=$("#eTitle").value.trim(); if(!title){ toast("পরীক্ষার নাম দিন"); return; } const obj={id:editExamId||uid(),title,when:$("#eWhen").value.trim(),desc:$("#eDesc").value.trim()}; if(editExamId){ const i=DB.exams.findIndex(x=>x.id===editExamId); DB.exams[i]=obj; } else DB.exams.push(obj); save(); renderAll(); renderAdmin(); resetExamForm(); toast("পরীক্ষা সেভ হয়েছে ✅"); };
-window.editExam=function(id){ const e=DB.exams.find(x=>x.id===id); if(!e) return; editExamId=id; $("#examFormTitle").textContent="✏️ পরীক্ষা এডিট করুন"; $("#eTitle").value=e.title; $("#eWhen").value=e.when||""; $("#eDesc").value=e.desc||""; };
+window.resetNoteForm=function(){ editNoteId=null; $("#noteFormTitle").textContent=" নোট / লেকচার শিট যোগ করুন"; $("#nTitle").value=""; $("#nUrl").value=""; $("#nFree").checked=false; };
+window.saveExam=function(){ const title=$("#eTitle").value.trim(); if(!title){ toast("পরীক্ষার নাম দিন"); return; } const obj={id:editExamId||uid(),title,when:$("#eWhen").value.trim(),desc:$("#eDesc").value.trim()}; if(editExamId){ const i=DB.exams.findIndex(x=>x.id===editExamId); DB.exams[i]=obj; } else DB.exams.push(obj); save(); renderAll(); renderAdmin(); resetExamForm(); toast("পরীক্ষা সেভ হয়েছে"); };
+window.editExam=function(id){ const e=DB.exams.find(x=>x.id===id); if(!e) return; editExamId=id; $("#examFormTitle").textContent=" পরীক্ষা এডিট করুন"; $("#eTitle").value=e.title; $("#eWhen").value=e.when||""; $("#eDesc").value=e.desc||""; };
 window.delExam=function(id){ askConfirm("মুছে ফেলবেন?",()=>{ DB.exams=DB.exams.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); }); };
-window.resetExamForm=function(){ editExamId=null; $("#examFormTitle").textContent="➕ মডেল টেস্ট / পরীক্ষা যোগ করুন"; $("#eTitle").value=""; $("#eWhen").value=""; $("#eDesc").value=""; };
-window.saveFreeClass=function(){ const title=$("#fcTitle").value.trim(); if(!title){ toast("ক্লাসের নাম দিন"); return; } const obj={id:editFcId||uid(),title,when:$("#fcWhen").value.trim(),courseId:$("#fcCourse").value}; if(editFcId){ const i=DB.freeClasses.findIndex(x=>x.id===editFcId); DB.freeClasses[i]=obj; } else DB.freeClasses.push(obj); save(); renderAll(); renderAdmin(); resetFcForm(); toast("ফ্রি ক্লাস সেভ হয়েছে ✅"); };
-window.editFreeClass=function(id){ const f=DB.freeClasses.find(x=>x.id===id); if(!f) return; editFcId=id; $("#fcFormTitle").textContent="✏️ ফ্রি ক্লাস এডিট করুন"; $("#fcTitle").value=f.title; $("#fcWhen").value=f.when||""; fillCourseSelect("fcCourse",f.courseId); };
+window.resetExamForm=function(){ editExamId=null; $("#examFormTitle").textContent=" মডেল টেস্ট / পরীক্ষা যোগ করুন"; $("#eTitle").value=""; $("#eWhen").value=""; $("#eDesc").value=""; };
+window.saveFreeClass=function(){ const title=$("#fcTitle").value.trim(); if(!title){ toast("ক্লাসের নাম দিন"); return; } const obj={id:editFcId||uid(),title,when:$("#fcWhen").value.trim(),courseId:$("#fcCourse").value}; if(editFcId){ const i=DB.freeClasses.findIndex(x=>x.id===editFcId); DB.freeClasses[i]=obj; } else DB.freeClasses.push(obj); save(); renderAll(); renderAdmin(); resetFcForm(); toast("ফ্রি ক্লাস সেভ হয়েছে"); };
+window.editFreeClass=function(id){ const f=DB.freeClasses.find(x=>x.id===id); if(!f) return; editFcId=id; $("#fcFormTitle").textContent=" ফ্রি ক্লাস এডিট করুন"; $("#fcTitle").value=f.title; $("#fcWhen").value=f.when||""; fillCourseSelect("fcCourse",f.courseId); };
 window.delFreeClass=function(id){ askConfirm("মুছে ফেলবেন?",()=>{ DB.freeClasses=DB.freeClasses.filter(x=>x.id!==id); save(); renderAll(); renderAdmin(); }); };
-window.resetFcForm=function(){ editFcId=null; $("#fcFormTitle").textContent="➕ আসন্ন ফ্রি ক্লাস যোগ করুন (বুকিংয়ের জন্য)"; $("#fcTitle").value=""; $("#fcWhen").value=""; };
+window.resetFcForm=function(){ editFcId=null; $("#fcFormTitle").textContent=" আসন্ন ফ্রি ক্লাস যোগ করুন (বুকিংয়ের জন্য)"; $("#fcTitle").value=""; $("#fcWhen").value=""; };
 
 
 /* ===== Admin: backup ===== */
@@ -1925,21 +2025,21 @@ window.exportBackup=function(){
   const blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
   a.download="mission-dhabi-backup-"+new Date().toISOString().slice(0,10)+".json"; a.click();
-  URL.revokeObjectURL(a.href); toast("ব্যাকআপ ডাউনলোড হয়েছে ✅");
+  URL.revokeObjectURL(a.href); toast("ব্যাকআপ ডাউনলোড হয়েছে");
 };
 window.importBackup=function(input){
   const f=input.files&&input.files[0]; if(!f) return;
   const r=new FileReader();
-  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.courses||!d.settings) throw 0; DB=d; save(); renderAll(); renderAdmin(); toast("ব্যাকআপ রিস্টোর হয়েছে ✅"); }catch(e){ toast("ভুল ফাইল — ব্যাকআপ ফাইলটি আবার দেখুন"); } };
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.courses||!d.settings) throw 0; DB=d; save(); renderAll(); renderAdmin(); toast("ব্যাকআপ রিস্টোর হয়েছে"); }catch(e){ toast("ভুল ফাইল — ব্যাকআপ ফাইলটি আবার দেখুন"); } };
   r.readAsText(f); input.value="";
 };
 window.resetAll=function(){ askConfirm("সব ডাটা মুছে প্রাথমিক ডাটায় ফিরবেন?",()=>{ DB=defaults(); save(); renderAll(); renderAdmin(); toast("প্রাথমিক ডাটায় ফিরে গেছে"); }); };
 
 /* ===== Admin: lists ===== */
 function renderAdmin(){
-  const _ol=$("#adminOrderList"); if(_ol){ const buys=getPurchases(); _ol.innerHTML=buys.length?buys.slice().reverse().map(b=>`<div class="aitem"><div class="row"><b>${esc(b.orderId)} — ${esc(b.name)}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${esc(b.courseName)}${b.plan?" · "+esc(b.plan):""} · ${taka(b.total)} · 📱 ${esc(b.mobile)}</span></b><a class="mini edit" style="text-decoration:none" href="${waLink("আসসালামু আলাইকুম "+b.name+", আপনার ভর্তি ("+b.orderId+") সম্পর্কে জানতে চাই।")}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join(""):'<p style="color:var(--muted)">এখনো কোনো ভর্তি/অর্ডার নেই (কোর্স কিনলে এখানে দেখাবে)</p>'; }
+  const _ol=$("#adminOrderList"); if(_ol){ const buys=getPurchases(); _ol.innerHTML=buys.length?buys.slice().reverse().map(b=>`<div class="aitem"><div class="row"><b>${esc(b.orderId)} — ${esc(b.name)}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${esc(b.courseName)}${b.plan?" · "+esc(b.plan):""} · ${taka(b.total)} · ${ic('smartphone')} ${esc(b.mobile)}</span></b><a class="mini edit" style="text-decoration:none" href="${waLink("আসসালামু আলাইকুম "+b.name+", আপনার ভর্তি ("+b.orderId+") সম্পর্কে জানতে চাই।")}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join(""):'<p style="color:var(--muted)">এখনো কোনো ভর্তি/অর্ডার নেই (কোর্স কিনলে এখানে দেখাবে)</p>'; }
   fillCatSelect("cCat",$("#cCat").value); fillCourseSelect("nCourse",$("#nCourse")?$("#nCourse").value:""); fillCourseSelect("fcCourse",$("#fcCourse")?$("#fcCourse").value:""); fillCourseSelect("rCourse",$("#rCourse")?$("#rCourse").value:"");
-  const _nl=$("#adminNoteList"); if(_nl) _nl.innerHTML=(DB.notes||[]).map(n=>`<div class="aitem"><div class="row"><b>📄 ${esc(n.title)} ${n.free?'<span class="badge badge-green">ফ্রি</span>':'<span class="badge badge-gold">প্রিমিয়াম</span>'}</b><button class="mini edit" onclick="editNote('${n.id}')">এডিট</button><button class="mini del" onclick="delNote('${n.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">কোনো নোট নেই</p>';
+  const _nl=$("#adminNoteList"); if(_nl) _nl.innerHTML=(DB.notes||[]).map(n=>`<div class="aitem"><div class="row"><b>${ic('file-text')} ${esc(n.title)} ${n.free?'<span class="badge badge-green">ফ্রি</span>':'<span class="badge badge-gold">প্রিমিয়াম</span>'}</b><button class="mini edit" onclick="editNote('${n.id}')">এডিট</button><button class="mini del" onclick="delNote('${n.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">কোনো নোট নেই</p>';
   const _el=$("#adminExamList"); if(_el) _el.innerHTML=(DB.exams||[]).map(e=>`<div class="aitem"><div class="row"><b>${esc(e.title)}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${esc(e.when||"")}</span></b><button class="mini edit" onclick="editExam('${e.id}')">এডিট</button><button class="mini del" onclick="delExam('${e.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">কোনো পরীক্ষা নেই</p>';
   const _fl=$("#adminFcList"); if(_fl) _fl.innerHTML=(DB.freeClasses||[]).map(f=>`<div class="aitem"><div class="row"><b>${esc(f.title)}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${esc(f.when||"")}</span></b><button class="mini edit" onclick="editFreeClass('${f.id}')">এডিট</button><button class="mini del" onclick="delFreeClass('${f.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">কোনো ফ্রি ক্লাস নেই</p>';
   $("#adminCourseList").innerHTML=DB.courses.map(c=>`<div class="aitem"><div class="row">
@@ -1948,13 +2048,13 @@ function renderAdmin(){
     <button class="mini edit" onclick="editCourse('${c.id}')">এডিট</button>
     <button class="mini hide" onclick="toggleCourse('${c.id}')">${c.hidden?"দেখান":"লুকান"}</button>
     <button class="mini del" onclick="delCourse('${c.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">কোনো কোর্স নেই</p>';
-  $("#adminCatList").innerHTML=DB.categories.map(c=>`<div class="aitem"><div class="row"><b>${esc(c.icon||"📚")} ${esc(c.name)} ${c.hidden?'<span class="hidden-tag">লুকানো</span>':""}</b>
+  $("#adminCatList").innerHTML=DB.categories.map(c=>`<div class="aitem"><div class="row"><b>${catIc(c)} ${esc(c.name)} ${c.hidden?'<span class="hidden-tag">লুকানো</span>':""}</b>
     <button class="mini edit" onclick="editCategory('${c.id}')">এডিট</button><button class="mini hide" onclick="toggleCategory('${c.id}')">${c.hidden?"দেখান":"লুকান"}</button><button class="mini del" onclick="delCategory('${c.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">কোনো ক্যাটাগরি নেই</p>';
   $("#adminSchedList").innerHTML=DB.schedule.map(r=>`<div class="aitem"><div class="row"><b>${esc(r.day)} · ${esc(r.time)}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${esc(r.cls)} — ${esc(r.topic)}</span></b>
     <button class="mini edit" onclick="editSched('${r.id}')">এডিট</button><button class="mini del" onclick="delSched('${r.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">রুটিন খালি</p>';
   $("#adminVideoList").innerHTML=DB.videos.map(v=>`<div class="aitem"><div class="row"><b>${esc(v.title)}<br><span style="color:var(--muted);font-weight:500;font-size:.82rem;word-break:break-all">${esc(v.url)}</span></b>
     <button class="mini edit" onclick="editVideo('${v.id}')">এডিট</button><button class="mini del" onclick="delVideo('${v.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">কোনো ভিডিও নেই</p>';
-  $("#adminReviewList").innerHTML=DB.reviews.map(r=>`<div class="aitem"><div class="row"><b>${esc(r.name)} ${r.sample?'<span class="sample-tag">স্যাম্পল</span>':""} ${r.hidden?'<span class="hidden-tag">লুকানো</span>':""}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${"★".repeat(r.stars||5)} — ${esc(r.text.slice(0,60))}…</span></b>
+  $("#adminReviewList").innerHTML=DB.reviews.map(r=>`<div class="aitem"><div class="row"><b>${esc(r.name)} ${r.sample?'<span class="sample-tag">স্যাম্পল</span>':""} ${r.hidden?'<span class="hidden-tag">লুকানো</span>':""}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${starsHtml(r.stars||5)} — ${esc(r.text.slice(0,60))}…</span></b>
     <button class="mini edit" onclick="editReview('${r.id}')">এডিট</button><button class="mini hide" onclick="toggleReview('${r.id}')">${r.hidden?"দেখান":"লুকান"}</button><button class="mini del" onclick="delReview('${r.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">কোনো মতামত নেই</p>';
   $("#adminResultList").innerHTML=DB.results.map(r=>`<div class="aitem"><div class="row"><b>${esc(r.name)} ${r.sample?'<span class="sample-tag">স্যাম্পল</span>':""} ${r.hidden?'<span class="hidden-tag">লুকানো</span>':""}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${esc(r.uni||"")} · ${esc(r.year||"")}</span></b>
     <button class="mini edit" onclick="editResult('${r.id}')">এডিট</button><button class="mini hide" onclick="toggleResult('${r.id}')">${r.hidden?"দেখান":"লুকান"}</button><button class="mini del" onclick="delResult('${r.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">এখনো কোনো রেজাল্ট যোগ হয়নি</p>';
