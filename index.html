@@ -1915,6 +1915,54 @@ footer{border-top:3px solid transparent;border-image:linear-gradient(90deg,#E548
 /* Admin stays light panel (black-era design) */
 .admin{background:#F6F3EC;color:#17202B}
 
+/* ===== COLORFIX 2026-12-05: contrast + colorful fixes ===== */
+/* 1. Header pill: real class is .hbar -> dark glass, light text */
+.hbar{background:rgba(8,12,22,.88)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+header .logo{color:var(--ink)}
+header .logo small{color:var(--muted)}
+nav.main a,nav.main .dd>button{color:var(--ink)}
+nav.main a:hover,nav.main .dd>button:hover{background:rgba(18,163,122,.18);color:#5FE3B3}
+.hphone{color:#5FE3B3}
+.burger{color:var(--ink)}
+.hsearch{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important}
+.hsearch input{color:var(--ink);background:transparent}
+.hsearch input::placeholder{color:var(--muted)}
+.hsearch-ic{color:var(--muted)}
+/* 2. Live class video cards: dark glass, light title */
+.vcard{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03))!important;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.14)!important;color:var(--ink)}
+.vcard .vt{color:var(--ink)}
+.vdur{background:rgba(6,10,18,.88);color:#fff;border:1px solid rgba(255,255,255,.25)}
+/* 3. Course card top bars: real grid class .course-grid, cycle 6 gradients */
+.course-grid .ccard:nth-child(6n+1)::before{background:linear-gradient(90deg,#E5484D,#FB923C,#E8A33D)}
+.course-grid .ccard:nth-child(6n+2)::before{background:linear-gradient(90deg,#12A37A,#22D3EE)}
+.course-grid .ccard:nth-child(6n+3)::before{background:linear-gradient(90deg,#8B5CF6,#F472B6)}
+.course-grid .ccard:nth-child(6n+4)::before{background:linear-gradient(90deg,#E8A33D,#F472B6)}
+.course-grid .ccard:nth-child(6n+5)::before{background:linear-gradient(90deg,#22D3EE,#8B5CF6)}
+.course-grid .ccard:nth-child(6n+6)::before{background:linear-gradient(90deg,#FB923C,#E5484D)}
+.cgrid .ccard:nth-child(6n+1)::before{background:linear-gradient(90deg,#E5484D,#FB923C,#E8A33D)}
+.cgrid .ccard:nth-child(6n+2)::before{background:linear-gradient(90deg,#12A37A,#22D3EE)}
+.cgrid .ccard:nth-child(6n+3)::before{background:linear-gradient(90deg,#8B5CF6,#F472B6)}
+.cgrid .ccard:nth-child(6n+4)::before{background:linear-gradient(90deg,#E8A33D,#F472B6)}
+.cgrid .ccard:nth-child(6n+5)::before{background:linear-gradient(90deg,#22D3EE,#8B5CF6)}
+.cgrid .ccard:nth-child(6n+6)::before{background:linear-gradient(90deg,#FB923C,#E5484D)}
+/* 4. Stronger colorful background glows */
+body{background:
+  radial-gradient(1000px 560px at 8% -5%,rgba(229,72,77,.34),transparent 60%),
+  radial-gradient(900px 540px at 95% 10%,rgba(18,163,122,.30),transparent 60%),
+  radial-gradient(1000px 680px at 50% 55%,rgba(139,92,246,.24),transparent 65%),
+  radial-gradient(900px 560px at 85% 95%,rgba(232,163,61,.28),transparent 60%),
+  radial-gradient(800px 480px at 18% 82%,rgba(34,211,238,.20),transparent 60%),
+  radial-gradient(800px 480px at 72% 28%,rgba(244,114,182,.18),transparent 60%),
+  #0A101F;background-attachment:fixed;color:var(--ink)}
+/* 5. Mode badge (অনলাইন/অফলাইন) contrast on images */
+.badge.mode,.badge-green.mode{background:linear-gradient(135deg,#0B5C43,#12A37A);color:#fff;
+  border:1px solid rgba(255,255,255,.4);box-shadow:0 4px 14px rgba(0,0,0,.55);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.thumb .badge{box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.badge-dark{background:rgba(6,10,18,.88);color:#fff;border:1px solid rgba(255,255,255,.3)}
+
 </style>
 </head>
 <body>
