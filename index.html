@@ -533,6 +533,28 @@ input::placeholder,textarea::placeholder{color:#7E8DA3}
   background:rgba(255,255,255,.05);border-color:rgba(232,163,61,.28)}
 .cat-tile{border-top:3px solid var(--gold)}
 
+/* ===== FINAL POLISH (Boss 2026-12-05): red stays primary accent, notebook details clearly visible ===== */
+.btn-red{background:linear-gradient(135deg,#B02A30,#E5484D);box-shadow:0 8px 20px rgba(176,42,48,.4)}
+.btn-red:hover{background:linear-gradient(135deg,#E5484D,#F26D72)}
+.btn-login-top{background:linear-gradient(135deg,#B02A30,#E5484D);box-shadow:0 6px 20px rgba(229,72,77,.45)}
+.btn-login-top:hover{box-shadow:0 10px 26px rgba(229,72,77,.6)}
+.err{color:var(--danger)}
+.quiz-opt.wrong{border-color:var(--danger);background:rgba(229,72,77,.12)}
+.mini.del{background:rgba(229,72,77,.14);color:var(--danger)}
+/* notebook: gold top border unmistakable (border-color shorthand above washed it out) */
+.auth-box,#view-freebook .panel,#view-checkout .panel,#view-cert .panel{
+  border-top:4px solid #E8A33D;
+  box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 4px 0 #E8A33D,inset 0 0 0 1px rgba(255,255,255,.04)}
+/* notebook: spiral holes clearly visible — dark hole, bright gold ring, soft shadow */
+.auth-box::before,#view-freebook .panel::before,#view-checkout .panel::before,#view-cert .panel::before{
+  left:10px;width:16px;
+  background:radial-gradient(circle at 8px 8px,#04070D 4.5px,#FFC978 5px,#E8A33D 6.5px,rgba(232,163,61,.25) 7.5px,transparent 8.5px);
+  background-size:16px 36px;background-repeat:repeat-y;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}
+/* notebook: labels gold on every form (incl. checkout JS-rendered fields) */
+.auth-box label,#view-freebook label,#view-checkout label,#view-cert label{color:#FFC978}
+.auth-box .fld label,#view-freebook .fld label,#view-checkout .fld label,#view-cert .fld label{color:#FFC978;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -1487,7 +1509,7 @@ function courseCard(c){
       <p class="for">${esc(c.forWhom||"")}${catName(c.categoryId)?" · "+esc(catName(c.categoryId)):""}</p>
       <p class="meta">${ratingHtml(c)}${studentsHtml(c)}</p>
       <ul class="feat">${(c.features||[]).slice(0,4).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
-      ${(c.offerText||c.couponCode)?`<div class="offer-line">${c.offerText?`<span class="badge badge-gold">⏳ ${esc(c.offerText)}</span>`:""}${c.couponCode?`<button class="coupon-btn" onclick="copyCoupon('${esc(c.couponCode)}')">কোড ${esc(c.couponCode)} — কপি করুন</button>`:""}</div>`:""}
+      ${(c.offerText||c.couponCode)?`<div class="offer-line">${c.offerText?`<span class="badge badge-gold">${ic('clock')} ${esc(c.offerText)}</span>`:""}${c.couponCode?`<button class="coupon-btn" onclick="copyCoupon('${esc(c.couponCode)}')">কোড ${esc(c.couponCode)} — কপি করুন</button>`:""}</div>`:""}
       <div class="price-row"><span class="price">${isFreeCourse(c)?"ফ্রি":taka(c.price)}</span>${c.oldPrice?`<span class="old">${taka(c.oldPrice)}</span>`:""}<span class="per">${esc(c.per||"")}</span></div>
       <div class="acts">
         <button class="btn btn-outline btn-sm" onclick="openDetail('${c.id}')">বিস্তারিত</button>
@@ -1576,7 +1598,7 @@ function renderDetail(){
       ${c.oldPrice?`<p><span class="old">${taka(c.oldPrice)}</span> ${d?`<span class="badge badge-red">${d}% OFF</span>`:""}</p>`:""}
       <p class="big">${isFreeCourse(c)?"ফ্রি":taka(c.price)}</p>
       <p style="color:var(--muted)">${esc(c.per||"")}${c.access?" · অ্যাক্সেস: "+esc(c.access):""}${studentsHtml(c)}</p>
-      ${c.offerText?`<p style="margin-top:10px"><span class="badge badge-gold">⏳ ${esc(c.offerText)}</span></p>`:""}
+      ${c.offerText?`<p style="margin-top:10px"><span class="badge badge-gold">${ic('clock')} ${esc(c.offerText)}</span></p>`:""}
       ${c.couponCode?`<p style="margin-top:10px"><button class="coupon-btn" onclick="copyCoupon('${esc(c.couponCode)}')">কোড ${esc(c.couponCode)} — ${taka(c.couponDiscount||0)} ছাড়, কপি করুন</button></p>`:""}
       <ul style="list-style:none;margin:14px 0;font-size:.95rem">
         <li> লাইভ ক্লাস + রেকর্ডেড ক্লাস</li><li> সাপ্তাহিক পরীক্ষা ও মডেল টেস্ট</li><li> নোট ও লেকচার শিট</li><li> প্রাইভেট গ্রুপে প্রশ্ন-উত্তর</li>
