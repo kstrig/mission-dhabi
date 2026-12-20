@@ -1976,6 +1976,26 @@ body{background:
 .next-live .nl-live .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:nlpulse 1.2s infinite}
 @keyframes nlpulse{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
+
+<style id="bellfix-2026-12-20">
+/* Bell right-cluster fix (Boss 2026-12-20): logo left, search/nav center, bell+login+burger right */
+.hbar{width:calc(100% - 24px)!important;max-width:1240px!important;margin-left:auto!important;margin-right:auto!important;justify-content:flex-start!important;gap:10px!important}
+.hbar .logo{order:1;flex:0 0 auto}
+.hbar .hsearch{order:2;flex:0 1 260px}
+.hbar nav.main{order:3;margin-left:auto!important}
+#notifArea{order:4;margin-left:2px!important;flex:0 0 auto}
+#authArea{order:5;margin-left:0!important;flex:0 0 auto}
+.hbar .burger{order:6;margin-left:0!important;flex:0 0 auto}
+@media(max-width:1180px){.hbar .hsearch{flex-basis:210px;min-width:150px}}
+@media(max-width:1020px){
+ .hbar{width:calc(100% - 16px)!important;justify-content:flex-start!important;column-gap:6px!important}
+ .hbar .logo{order:1}
+ #notifArea{order:2;margin-left:auto!important}
+ #authArea{order:3;margin-left:0!important}
+ .hbar .burger{order:4;margin-left:0!important}
+ .hbar .hsearch{order:5;flex:1 1 100%!important;max-width:none!important}
+}
+</style>
 </head>
 <body>
 <header>
